@@ -35,7 +35,15 @@ $$('[data-count]').forEach((el) => {
 /* ---------- En-tête ---------- */
 const header = document.querySelector<HTMLElement>('[data-header]');
 if (header) {
-  const onScroll = () => (header.dataset.scrolled = String(scrollY > 40));
+  let lastY = scrollY;
+  const onScroll = () => {
+    const y = scrollY;
+    header.toggleAttribute('data-scrolled', y > 40);
+    // Masque l'en-tête en descendant, le réaffiche en remontant
+    const busy = header.hasAttribute('data-drawer') || !!document.querySelector('[data-mega][data-open]');
+    if (!busy && Math.abs(y - lastY) > 6) header.toggleAttribute('data-hidden', y > lastY && y > 400);
+    lastY = y;
+  };
   onScroll();
   addEventListener('scroll', onScroll, { passive: true });
 
@@ -50,7 +58,7 @@ if (header) {
       it.querySelector('[data-menu-trigger]')?.setAttribute('aria-expanded', 'false');
       document.getElementById(it.querySelector('[data-menu-trigger]')?.getAttribute('aria-controls') ?? '')?.removeAttribute('data-open');
     });
-    if (backdrop && !header.dataset.drawer) backdrop.removeAttribute('data-open');
+    if (backdrop && !header.hasAttribute('data-drawer')) backdrop.removeAttribute('data-open');
   };
   const open = (it: HTMLElement) => {
     closeAll();
@@ -99,10 +107,10 @@ if (header) {
   function setDrawer(on: boolean) {
     if (!burger || !drawer) return;
     burger.setAttribute('aria-expanded', String(on));
-    header!.dataset.open = String(on);
+    header!.toggleAttribute('data-open', on);
     drawer.toggleAttribute('data-open', on);
     backdrop?.toggleAttribute('data-open', on);
-    on ? (header!.dataset.drawer = '1') : delete header!.dataset.drawer;
+    header!.toggleAttribute('data-drawer', on);
     document.documentElement.style.overflow = on ? 'hidden' : '';
   }
   burger?.addEventListener('click', () => setDrawer(burger.getAttribute('aria-expanded') !== 'true'));

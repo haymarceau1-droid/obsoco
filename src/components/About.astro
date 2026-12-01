@@ -5,7 +5,6 @@ import { img } from '../data/site';
 
 <section class="about section" aria-labelledby="about-title">
   <div class="about__text">
-    <p class="t-meta" data-reveal>Qui sommes-nous</p>
     <h2 id="about-title" class="t-h2 about__lead" data-reveal style="--d:1">
       Nous observons l'évolution des modes de vie, de la consommation et des attentes citoyennes
       <span>pour aider entreprises et institutions à anticiper.</span>
@@ -41,7 +40,7 @@ import { img } from '../data/site';
 </section>
 
 <style>
-  .about { display: grid; gap: 3.5rem; align-items: center; }
+  .about { padding-top: clamp(3.5rem, 6vw, 5.5rem); display: grid; gap: 3.5rem; align-items: center; }
   .about__text { display: flex; flex-direction: column; align-items: flex-start; gap: 1.75rem; }
   .about__lead { font-weight: 500; font-size: clamp(1.7rem, 1.1rem + 2vw, 2.5rem); color: var(--c-navy); }
   .about__lead span { color: rgb(25 25 25 / 0.35); }

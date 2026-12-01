@@ -173,9 +173,10 @@ import { nav, themes, site } from '../data/site';
     left: 50%;
     width: min(calc(100% - 2 * var(--nav-x)), 1700px);
     transform: translateX(-50%);
-    transition: top 0.5s var(--ease);
+    transition: top 0.5s var(--ease), translate 0.5s var(--ease);
   }
   .site-header[data-scrolled] { top: 0.75rem; }
+  .site-header[data-hidden] { translate: 0 calc(-100% - 1.5rem); }
   .site-header__inner { position: relative; }
 
   .backdrop {
@@ -188,7 +189,7 @@ import { nav, themes, site } from '../data/site';
     pointer-events: none;
     transition: opacity 0.4s var(--ease);
   }
-  .site-header[data-open] .backdrop { opacity: 1; }
+  .backdrop[data-open] { opacity: 1; pointer-events: auto; }
 
   /* Barre */
   .nav {
