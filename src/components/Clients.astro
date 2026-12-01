@@ -3,7 +3,7 @@
 const clients = [
   ['Carrefour', 'carrefour'], ['SNCF', 'sncf'], ['Crédit Agricole', 'credit-agricole'], ['Groupe La Poste', 'groupe-la-poste'], ['Crédit Mutuel', 'credit-mutuel'],
   ['MAIF', 'maif'], ['Bpifrance', 'bpi-france'], ['Leroy Merlin', 'leroy-merlin'], ['Banque des Territoires', 'banque-des-territoires'], ['Groupe Bouygues', 'groupe-bouygues'],
-  ['Auchan', 'auchan'], ['MACIF', 'macif'], ['Nexity', 'nexity'], ['Greenpeace', 'greenpeace'], ['Audencia', 'audencia'],
+  ['MACIF', 'macif'], ['Nexity', 'nexity'], ['Greenpeace', 'greenpeace'], ['Audencia', 'audencia'],
 ].map(([name, slug]) => ({ name, slug }));
 const files = import.meta.glob<{ src: string }>('../assets/clients/*.{svg,png,webp}', { eager: true, import: 'default' });
 const logoFor = (slug: string) => Object.entries(files).find(([k]) => k.split('/').pop()!.replace(/\.\w+$/, '') === slug)?.[1]?.src;
