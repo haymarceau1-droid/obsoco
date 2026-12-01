@@ -110,10 +110,8 @@ ul, ol { padding: 0; list-style: none; }
 .js [data-split].is-in .w > span { transform: none; }
 
 /* Révélation d'images (rideau + zoom lent) */
-.js .img-reveal { clip-path: inset(100% 0 0 0 round 24px); transition: clip-path 1.9s var(--ease-lux); transition-delay: calc(var(--d, 0) * 150ms); }
-.js .img-reveal.is-in { clip-path: inset(0 round 0); }
-.js .img-reveal img { transform: scale(1.3); transition: transform 2.8s var(--ease-lux); transition-delay: calc(var(--d, 0) * 150ms); }
-.js .img-reveal.is-in img { transform: scale(1); }
+.js .img-reveal img { clip-path: inset(100% 0 0 0); transform: scale(1.3); transition: clip-path 1.9s var(--ease-lux), transform 2.8s var(--ease-lux); transition-delay: calc(var(--d, 0) * 150ms); }
+.js .img-reveal.is-in img { clip-path: inset(0); transform: scale(1); }
 
 /* Grands blocs arrondis : montée douce */
 .js .block { opacity: 0; transform: translateY(70px) scale(0.965); transition: opacity 1.6s var(--ease-lux), transform 2s var(--ease-lux); }
