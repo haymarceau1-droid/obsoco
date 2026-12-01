@@ -28,7 +28,7 @@ const { items, filter = false } = Astro.props;
   .rl__meta { color: var(--c-red); }
   .rl__title { color: var(--c-navy); max-width: 46rem; }
   .rl__text { max-width: 44rem; opacity: 0.7; }
-  .rl__go { position: absolute; right: 1rem; top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 12px; background: var(--c-navy); color: var(--c-white); transition: transform 0.7s var(--ease-lux), background 0.4s; }
-  a:hover .rl__go { transform: rotate(45deg); background: var(--c-red); }
+  .rl__go { position: absolute; right: 1rem; top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 12px; background: var(--c-navy); color: var(--c-white); transition: background 0.4s; }
+  a:hover .rl__go { background: var(--c-red); }
   @media (min-width: 900px) { a { grid-template-columns: 17rem 1fr; gap: 0.5rem 2.5rem; align-items: baseline; } .rl__meta { grid-row: 1 / span 2; } .rl__title, .rl__text { grid-column: 2; } }
 </style>

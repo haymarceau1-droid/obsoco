@@ -35,10 +35,8 @@ const { href, variant = 'primary', class: cls, ...rest } = Astro.props;
     text-decoration: none;
     white-space: nowrap;
     cursor: pointer;
-    transition: transform 0.6s var(--ease-lux), box-shadow 0.6s var(--ease-lux), background-color 0.3s;
+    transition: background-color 0.3s, border-color 0.3s, box-shadow 0.3s;
   }
-  .btn:hover { transform: translateY(-2px); }
-  .btn:active { transform: translateY(0) scale(0.98); }
   .btn__sq {
     position: relative;
     display: grid;
@@ -50,21 +48,16 @@ const { href, variant = 'primary', class: cls, ...rest } = Astro.props;
     background: var(--sq-bg);
     color: var(--sq-fg);
     overflow: hidden;
-    transition: border-radius 0.6s var(--ease-lux);
   }
-  .btn:hover .btn__sq { border-radius: 14px; }
-  .btn__sq :global(.btn__arrow) {
-    grid-area: 1 / 1;
-    transition: transform 0.8s var(--ease-lux);
-  }
-  .btn__sq :global(.btn__arrow--in) { transform: translate(-170%, 170%); }
-  .btn:hover .btn__sq :global(.btn__arrow:not(.btn__arrow--in)) { transform: translate(170%, -170%); }
-  .btn:hover .btn__sq :global(.btn__arrow--in) { transform: none; }
+  .btn__sq :global(.btn__arrow) { grid-area: 1 / 1; }
+  .btn__sq :global(.btn__arrow--in) { display: none; }
 
   .btn--primary { background: var(--c-navy); color: var(--c-white); }
-  .btn--primary:hover { box-shadow: 0 10px 24px -10px rgb(4 0 122 / 0.6); }
+  .btn--primary:hover { background: #0a07a0; }
   .btn--secondary { background: transparent; color: var(--c-navy); border-color: var(--c-navy); --sq-bg: var(--c-navy); --sq-fg: var(--c-white); }
   .btn--secondary:hover { background: rgb(4 0 122 / 0.05); }
+  .btn--rose:hover { background: #fbb7cd; }
+  .btn--white:hover { background: var(--c-cream); }
   .btn--rose { background: var(--c-pink); color: var(--c-navy); --sq-bg: var(--c-navy); --sq-fg: var(--c-white); }
   .btn--white { background: var(--c-white); color: var(--c-navy); --sq-bg: var(--c-navy); --sq-fg: var(--c-white); }
   .btn--ghost { background: transparent; color: var(--c-white); border-color: rgb(254 254 254 / 0.55); --sq-bg: var(--c-white); --sq-fg: var(--c-navy); }
