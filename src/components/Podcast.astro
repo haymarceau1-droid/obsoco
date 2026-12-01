@@ -1,0 +1,66 @@
+---
+import { Image } from 'astro:assets';
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+import { img } from '../data/site';
+---
+
+<div class="block-wrap">
+  <section class="block is-navy pod" aria-labelledby="pod-title">
+    <figure class="pod__img img-reveal" data-reveal="fade">
+      <Image class="parallax" src={img.podcast} alt="Micro de podcast dans un studio d'enregistrement" widths={[480, 800, 1200]} sizes="(min-width:1000px) 45vw, 95vw" />
+    </figure>
+    <div class="pod__body">
+      <p class="t-meta" data-reveal>Formats</p>
+      <h2 id="pod-title" class="t-h2" data-reveal style="--d:1">Les Podcasts de L'ObSoCo</h2>
+      <div class="player" data-reveal style="--d:2">
+        <button class="player__play" type="button" aria-label="Lire le dernier épisode" data-play aria-pressed="false">
+          <Icon name="play" size={20} />
+        </button>
+        <div class="player__info">
+          <span class="t-meta">Dernier épisode</span>
+          <span class="t-h4">Société et consommation</span>
+          <span class="player__bar" aria-hidden="true"><i></i></span>
+        </div>
+      </div>
+      <Button href="/nos-publications-podcasts/" variant="rose" data-reveal style="--d:3">Tous les épisodes</Button>
+
+      <div class="pod__more">
+        <a href="/le-coup-d-oeil-hebdo-de-l-obsoco/" data-reveal style="--d:2">
+          <span class="t-meta">Chaque semaine</span>
+          <span class="t-h4">Le Coup d'œil hebdo</span>
+          <span class="t-small">Un éclairage rapide sur un chiffre ou une tendance.</span>
+        </a>
+        <a href="/le-cercle-de-lobsoco/" data-reveal style="--d:3">
+          <span class="t-meta">Échanges</span>
+          <span class="t-h4">Le Cercle de L'ObSoCo</span>
+          <span class="t-small">Décideurs, chercheurs et experts réunis.</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<style>
+  .pod { display: grid; gap: 2.5rem; }
+  .pod__img { margin: 0; aspect-ratio: 4 / 3; border-radius: 24px; overflow: hidden; }
+  .pod__img :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .pod__body { display: flex; flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+  .t-meta { color: var(--c-pink); }
+  .player { display: flex; align-items: center; gap: 1rem; width: 100%; max-width: 30rem; padding: 1rem; border-radius: var(--r-m); background: rgb(255 255 255 / 0.1); backdrop-filter: blur(6px); }
+  .player__play { flex: none; width: 3.5rem; height: 3.5rem; border: 0; border-radius: 14px; background: var(--c-pink); color: var(--c-navy); display: grid; place-items: center; cursor: pointer; transition: transform 0.4s var(--ease); }
+  .player__play:hover { transform: scale(1.08); }
+  .player__info { display: flex; flex-direction: column; gap: 0.25rem; flex: 1; }
+  .player__bar { height: 4px; border-radius: 4px; background: rgb(255 255 255 / 0.2); overflow: hidden; margin-top: 0.5rem; }
+  .player__bar i { display: block; height: 100%; width: 0; background: var(--c-pink); }
+  .player__play[aria-pressed='true'] + .player__info .player__bar i { animation: prog 30s linear forwards; }
+  .pod__more { display: grid; gap: 1rem; width: 100%; margin-top: 1rem; }
+  .pod__more a { display: flex; flex-direction: column; gap: 0.35rem; padding: 1.25rem; border-radius: var(--r-m); border: 1px solid rgb(255 255 255 / 0.2); color: inherit; text-decoration: none; transition: background 0.4s, transform 0.5s var(--ease); }
+  .pod__more a:hover { background: rgb(255 255 255 / 0.08); transform: translateY(-4px); }
+  @keyframes prog { to { width: 100%; } }
+  @media (min-width: 1000px) {
+    .pod { grid-template-columns: 0.9fr 1.1fr; gap: 4rem; align-items: center; }
+    .pod__img { aspect-ratio: 4 / 5; }
+    .pod__more { grid-template-columns: 1fr 1fr; }
+  }
+</style>

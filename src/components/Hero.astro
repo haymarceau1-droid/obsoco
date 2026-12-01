@@ -1,0 +1,136 @@
+---
+import { Image } from 'astro:assets';
+import Button from './Button.astro';
+import { img } from '../data/site';
+
+const lines = ['Comprendre les', 'mutations de la', 'société et de la', 'consommation.'];
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__card">
+    <Image
+      class="hero__img"
+      src={img.hero}
+      alt=""
+      widths={[768, 1280, 1920, 2560]}
+      sizes="100vw"
+      loading="eager"
+      fetchpriority="high"
+    />
+    <div class="hero__shade" aria-hidden="true"></div>
+
+    <div class="hero__content">
+      <div class="hero__text">
+        <h1 id="hero-title" class="t-display hero__title">
+          {
+            lines.map((l, i) => (
+              <span class="line" style={`--i:${i}`}>
+                <span>{l}</span>
+              </span>
+            ))
+          }
+        </h1>
+        <p class="t-lead hero__lead">Accompagner les stratégies d'adaptation.</p>
+        <div class="hero__cta">
+          <Button href="/nos-solutions-observatoires/" variant="white">Découvrir nos solutions</Button>
+          <Button href="/nos-publications/" variant="ghost">Nos publications</Button>
+        </div>
+      </div>
+
+      <a class="hero__stat" href="/on-a-eu-chaud/">
+        <span class="t-h4">Dernière étude</span>
+        <span class="hero__stat-body">
+          <span class="hero__num t-display" aria-label="2 000"><span data-count="2000">2&nbsp;000</span></span>
+          <span class="t-small">habitants interrogés pendant la canicule 2026</span>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero { padding: clamp(0.5rem, 1.1vw, 1rem) var(--inset) 0; }
+  .hero__card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: clamp(620px, 92svh, 880px);
+    max-width: 1800px;
+    margin-inline: auto;
+    padding: 7.5rem clamp(1.25rem, 3vw, 2.5rem) clamp(1.25rem, 3vw, 2.5rem);
+    border-radius: var(--r-l);
+    background: var(--c-navy);
+    color: var(--c-white);
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .hero__card :global(.hero__img) {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    animation: hero-zoom 2.6s var(--ease) both;
+  }
+  .hero__shade {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(to right, rgb(4 0 122 / 0.85), rgb(4 0 122 / 0.15) 65%),
+      linear-gradient(to top, rgb(4 0 122 / 0.9), rgb(4 0 122 / 0) 55%);
+  }
+
+  .hero__content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2rem;
+  }
+  .hero__text { display: flex; flex-direction: column; align-items: flex-start; gap: 1.5rem; max-width: 52rem; }
+  .hero__title { font-size: clamp(2.4rem, 0.9rem + 5.9vw, 5.25rem); }
+  .line { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+  .line > span { display: block; animation: rise 1.1s var(--ease) both; animation-delay: calc(0.15s + var(--i) * 0.11s); }
+  .hero__lead { max-width: 34rem; opacity: 0; animation: fade-up 1s var(--ease) 0.7s forwards; }
+  .hero__cta { display: flex; flex-wrap: wrap; gap: 0.75rem; opacity: 0; animation: fade-up 1s var(--ease) 0.85s forwards; }
+
+  .hero__stat {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.5rem;
+    width: min(100%, 17rem);
+    min-height: 15rem;
+    padding: 1.25rem;
+    border-radius: 20px;
+    background: var(--c-white);
+    color: var(--c-navy);
+    text-decoration: none;
+    opacity: 0;
+    animation: fade-up 1s var(--ease) 1s forwards;
+    transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
+  }
+  .hero__stat:hover { transform: translateY(-6px); box-shadow: 0 24px 50px -20px rgb(0 0 40 / 0.55); }
+  .hero__stat-body { display: flex; flex-direction: column; gap: 0.25rem; }
+  .hero__stat-body .t-small { color: var(--c-ink); opacity: 0.6; }
+  .hero__num { font-size: clamp(3rem, 2.4rem + 2vw, 4.5rem); line-height: 1; font-variant-numeric: tabular-nums; }
+
+  @media (min-width: 900px) {
+    .hero__content { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 3rem; }
+    .hero__card { padding-left: clamp(2rem, 3.5vw, 3rem); }
+  }
+  @media (max-width: 899.98px) {
+    .hero__stat { min-height: 0; flex-direction: row; align-items: center; width: 100%; }
+    .hero__stat-body { align-items: flex-end; text-align: right; }
+  }
+
+  @keyframes rise { from { transform: translateY(108%); } to { transform: none; } }
+  @keyframes fade-up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  @keyframes hero-zoom { from { transform: scale(1.14); } to { transform: scale(1); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero__lead, .hero__cta, .hero__stat { opacity: 1; }
+  }
+</style>

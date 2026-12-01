@@ -1,0 +1,87 @@
+---
+import { Image } from 'astro:assets';
+import Button from './Button.astro';
+import { featuredStudy as f, sideStudies, moreStudies } from '../data/site';
+---
+
+<div class="block-wrap">
+  <section class="block is-cream pubs" aria-labelledby="pub-title">
+    <header class="pubs__head">
+      <div>
+        <p class="t-meta" data-reveal>Publications</p>
+        <h2 id="pub-title" class="t-h2" data-reveal style="--d:1">Nos dernières études.</h2>
+      </div>
+      <Button href="/nos-publications/" variant="primary">Toutes nos publications</Button>
+    </header>
+
+    <div class="pubs__top">
+      <a class="feat img-reveal" href={f.href} data-reveal="fade">
+        <Image class="parallax" src={f.img} alt={f.alt} widths={[640, 1000, 1400]} sizes="(min-width:1000px) 55vw, 95vw" />
+        <span class="feat__shade" aria-hidden="true"></span>
+        <span class="feat__body">
+          <span class="t-meta">{f.meta}</span>
+          <span class="t-h2">{f.title}</span>
+          <span class="feat__text">{f.text}</span>
+          <span class="feat__cta">Lire l'étude</span>
+        </span>
+      </a>
+      <ul class="side">
+        {
+          sideStudies.map((s, i) => (
+            <li data-reveal="right" style={`--d:${i}`}>
+              <a href={s.href}>
+                <Image src={s.img} alt={s.alt} widths={[200, 360]} sizes="120px" />
+                <span>
+                  <span class="t-meta">{s.meta}</span>
+                  <span class="t-h4">{s.title}</span>
+                  <span class="side__text t-small">{s.text}</span>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <ul class="more">
+      {
+        moreStudies.map((s, i) => (
+          <li data-reveal style={`--d:${i}`}>
+            <a href={s.href}>
+              <span class="t-meta">{s.meta}</span>
+              <span class="t-h4">{s.title}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</div>
+
+<style>
+  .pubs__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.5rem; margin-bottom: 2.5rem; }
+  .pubs__head > div { display: flex; flex-direction: column; gap: 0.75rem; }
+  .pubs__top { display: grid; gap: 1.5rem; }
+  .feat { position: relative; display: flex; align-items: flex-end; min-height: 28rem; border-radius: 24px; overflow: hidden; color: var(--c-white); text-decoration: none; isolation: isolate; }
+  .feat :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform 1.2s var(--ease); }
+  .feat:hover :global(img) { transform: scale(1.04); }
+  .feat__shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgb(4 0 122 / 0.9), rgb(4 0 122 / 0) 70%); }
+  .feat__body { display: flex; flex-direction: column; align-items: flex-start; gap: 0.75rem; padding: clamp(1.25rem, 3vw, 2.25rem); max-width: 36rem; }
+  .feat__text { opacity: 0.85; }
+  .feat__cta { margin-top: 0.5rem; padding: 0.65rem 1.1rem; border-radius: var(--r-s); background: var(--c-white); color: var(--c-navy); font-family: var(--font-display); font-weight: 600; }
+  .side, .more { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+  .side a { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; align-items: center; padding: 0.75rem; border-radius: var(--r-m); background: var(--c-white); text-decoration: none; color: inherit; transition: transform 0.5s var(--ease); }
+  .side a:hover { transform: translateX(6px); }
+  .side a :global(img) { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; }
+  .side a > span, .more a { display: flex; flex-direction: column; gap: 0.25rem; }
+  .side__text { opacity: 0.65; }
+  .t-meta { color: var(--c-red); }
+  .feat .t-meta { color: var(--c-pink); }
+  .more { margin-top: 1.5rem; }
+  .more a { padding: 1.25rem; border-radius: var(--r-m); background: var(--c-white); text-decoration: none; color: var(--c-navy); height: 100%; transition: background 0.4s; }
+  .more a:hover { background: var(--c-white); box-shadow: inset 0 0 0 2px var(--c-navy); }
+  @media (min-width: 1000px) {
+    .pubs__top { grid-template-columns: 1.6fr 1fr; }
+    .more { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>

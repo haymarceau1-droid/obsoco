@@ -1,0 +1,45 @@
+---
+import { Image } from 'astro:assets';
+import { expertise } from '../data/site';
+---
+
+<div class="block-wrap">
+  <section class="block is-navy expertise" aria-labelledby="exp-title">
+    <header class="expertise__head">
+      <p class="t-meta" data-reveal>Notre expertise</p>
+      <h2 id="exp-title" class="t-h2" data-reveal style="--d:1">Observer, détecter, accompagner.</h2>
+    </header>
+    <ol class="expertise__cols">
+      {
+        expertise.map((e, i) => (
+          <li class="col" data-reveal style={`--d:${i + 1}`}>
+            <figure class="col__img img-reveal">
+              <Image src={e.img} alt={e.alt} widths={[400, 700]} sizes="(min-width:900px) 28vw, 90vw" />
+            </figure>
+            <span class="col__n t-meta">0{i + 1}</span>
+            <h3 class="t-h3">{e.title}</h3>
+            <p class="col__sub t-h4">{e.sub}</p>
+            <p class="col__text">{e.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+</div>
+
+<style>
+  .expertise__head { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 3rem; max-width: 40rem; }
+  .expertise__cols { list-style: none; margin: 0; padding: 0; display: grid; gap: 3rem; }
+  .col { display: flex; flex-direction: column; gap: 0.5rem; }
+  .col__img { margin: 0 0 1rem; aspect-ratio: 4 / 5; border-radius: 20px; overflow: hidden; }
+  .col__img :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+  .col:hover .col__img :global(img) { transform: scale(1.05); }
+  .col__n { color: var(--c-pink); }
+  .col__sub { color: var(--c-pink); font-weight: 500; }
+  .col__text { opacity: 0.8; max-width: 24rem; }
+  @media (min-width: 900px) {
+    .expertise__cols { grid-template-columns: repeat(3, 1fr); gap: 2rem; align-items: start; }
+    .col:nth-child(2) { margin-top: 4rem; }
+    .col:nth-child(3) { margin-top: 8rem; }
+  }
+</style>

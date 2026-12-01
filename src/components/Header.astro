@@ -1,0 +1,425 @@
+---
+import { Image } from 'astro:assets';
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+import { nav, themes, site } from '../data/site';
+---
+
+<header class="site-header" data-header>
+  <div class="site-header__inner">
+    <nav class="nav" aria-label="Navigation principale">
+      <a class="nav__logo" href="/" aria-label="L'ObSoCo — accueil">
+        <img src="/logo.svg" alt="L'ObSoCo" width="160" height="31" />
+      </a>
+
+      <ul class="nav__list">
+        {
+          nav.map((entry) => (
+            <li class="nav__item" data-menu-item={entry.items ? entry.id : undefined}>
+              {entry.items ? (
+                <button
+                  type="button"
+                  class="nav__link"
+                  aria-expanded="false"
+                  aria-controls={`mega-${entry.id}`}
+                  data-menu-trigger={entry.id}
+                >
+                  {entry.label}
+                  <Icon name="chevron" size={14} class="nav__chevron" />
+                </button>
+              ) : (
+                <a class="nav__link" href={entry.href}>
+                  {entry.label}
+                </a>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="nav__actions">
+        <Button href="/contacts-nous-contacter/" class="nav__cta">Nous contacter</Button>
+        <button
+          type="button"
+          class="burger"
+          aria-expanded="false"
+          aria-controls="drawer"
+          aria-label="Ouvrir le menu"
+          data-burger
+        >
+          <span class="burger__bars" aria-hidden="true"><i></i><i></i><i></i></span>
+        </button>
+      </div>
+    </nav>
+
+    {
+      nav
+        .filter((e) => e.items)
+        .map((entry) => (
+          <div class="mega" id={`mega-${entry.id}`} data-mega={entry.id}>
+            <div class="mega__top">
+              <div class="mega__links">
+                <p class="mega__title t-h3">{entry.title}</p>
+                <ul class="mega__grid">
+                  {entry.items!.map((item, i) => (
+                    <li>
+                      <a class:list={['mega__item', { 'is-first': i === 0 }]} href={item.href}>
+                        <span class="mega__icon">
+                          <Icon name={item.icon as any} size={22} />
+                        </span>
+                        <span class="mega__text">
+                          <strong class="t-h4">{item.title}</strong>
+                          <span class="t-small">{item.desc}</span>
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                {entry.themes && (
+                  <div class="mega__themes">
+                    <span class="t-small">Par thème&nbsp;:</span>
+                    {themes.map((t) => (
+                      <a class="chip" href="/nos-publications/">
+                        {t}
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {entry.feature && (
+                <div class="mega__feature">
+                  <Image
+                    src={entry.feature.img}
+                    alt=""
+                    widths={[480, 800]}
+                    sizes="(min-width: 1100px) 400px, 0px"
+                    loading="lazy"
+                  />
+                  <div class="mega__feature-body">
+                    <p class="t-small mega__meta">{entry.feature.meta}</p>
+                    <p class="t-h3">{entry.feature.title}</p>
+                    <Button href={entry.feature.href} variant="white">
+                      {entry.feature.cta}
+                    </Button>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <div class="mega__contact">
+              <p class="t-small">
+                <strong class="t-h4">Un projet d'étude&nbsp;?</strong>
+                <span>
+                  Appelez-nous au <a href={site.phoneHref}>{site.phone}</a> ou écrivez-nous.
+                </span>
+              </p>
+              <a class="t-link" href="/contacts-nous-contacter/">
+                Nous contacter
+              </a>
+            </div>
+          </div>
+        ))
+    }
+
+    <div class="drawer" id="drawer" data-drawer>
+      <ul class="drawer__list">
+        {
+          nav.map((entry) => (
+            <li>
+              {entry.items ? (
+                <details class="drawer__group">
+                  <summary>
+                    <span class="t-h3">{entry.label}</span>
+                    <Icon name="chevron" size={20} class="drawer__chev" />
+                  </summary>
+                  <ul>
+                    {entry.items.map((item) => (
+                      <li>
+                        <a href={item.href}>
+                          <span class="mega__icon">
+                            <Icon name={item.icon as any} size={20} />
+                          </span>
+                          <span>{item.title}</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              ) : (
+                <a class="drawer__single t-h3" href={entry.href}>
+                  {entry.label}
+                </a>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+      <div class="drawer__foot">
+        <Button href="/contacts-nous-contacter/">Nous contacter</Button>
+        <a class="t-link" href={site.phoneHref}>{site.phone}</a>
+      </div>
+    </div>
+  </div>
+  <div class="backdrop" data-backdrop></div>
+</header>
+
+<style>
+  .site-header {
+    --nav-x: calc(var(--inset) + clamp(0.25rem, 1.4vw, 1.25rem));
+    position: fixed;
+    z-index: 50;
+    top: clamp(0.75rem, 2.5vw, 2.25rem);
+    left: 50%;
+    width: min(calc(100% - 2 * var(--nav-x)), 1700px);
+    transform: translateX(-50%);
+    transition: top 0.5s var(--ease);
+  }
+  .site-header[data-scrolled] { top: 0.75rem; }
+  .site-header__inner { position: relative; }
+
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: rgb(4 0 122 / 0.45);
+    backdrop-filter: blur(3px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s var(--ease);
+  }
+  .site-header[data-open] .backdrop { opacity: 1; }
+
+  /* Barre */
+  .nav {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 8px 8px 8px 1.5rem;
+    background: var(--c-white);
+    border-radius: var(--r-m);
+    transition: box-shadow 0.4s var(--ease);
+  }
+  .site-header[data-scrolled] .nav,
+  .site-header[data-open] .nav { box-shadow: 0 14px 40px -18px rgb(4 0 122 / 0.45); }
+  .nav__logo { display: block; flex: none; }
+  .nav__logo img { width: clamp(120px, 11vw, 160px); height: auto; }
+  .nav__list { display: none; align-items: center; gap: 0.25rem; }
+  .nav__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.55rem 0.9rem;
+    border: 0;
+    border-radius: var(--r-s);
+    background: none;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: var(--c-navy);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.25s;
+  }
+  .nav__link:hover,
+  .nav__link[aria-expanded='true'] { background: rgb(249 164 193 / 0.4); }
+  .nav__link :global(.nav__chevron) { transition: transform 0.35s var(--ease); }
+  .nav__link[aria-expanded='true'] :global(.nav__chevron) { transform: rotate(180deg); }
+  .nav__actions { display: flex; align-items: center; gap: 0.5rem; }
+  .nav__actions :global(.nav__cta) { display: none; }
+
+  /* Burger */
+  .burger {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--c-navy);
+    cursor: pointer;
+  }
+  .burger__bars { position: relative; width: 20px; height: 14px; }
+  .burger__bars i {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--c-white);
+    transition: transform 0.4s var(--ease), opacity 0.2s, top 0.4s var(--ease);
+  }
+  .burger__bars i:nth-child(1) { top: 0; }
+  .burger__bars i:nth-child(2) { top: 6px; }
+  .burger__bars i:nth-child(3) { top: 12px; }
+  .burger[aria-expanded='true'] i:nth-child(1) { top: 6px; transform: rotate(45deg); }
+  .burger[aria-expanded='true'] i:nth-child(2) { opacity: 0; }
+  .burger[aria-expanded='true'] i:nth-child(3) { top: 6px; transform: rotate(-45deg); }
+
+  /* Panneaux communs (mega menu + tiroir mobile) */
+  .mega,
+  .drawer {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    right: 0;
+    z-index: 1;
+    background: var(--c-white);
+    border-radius: 24px;
+    box-shadow: 0 30px 70px -20px rgb(4 0 122 / 0.5);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px) scale(0.99);
+    transform-origin: top center;
+    transition: opacity 0.35s var(--ease), transform 0.45s var(--ease), visibility 0s 0.45s;
+  }
+  .mega[data-open],
+  .drawer[data-open] {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity 0.35s var(--ease), transform 0.45s var(--ease), visibility 0s;
+  }
+
+  /* Mega menu */
+  .mega { display: none; padding: 10px; }
+  .mega__top { display: grid; grid-template-columns: 1fr minmax(300px, 400px); gap: 10px; }
+  .mega__links { display: flex; flex-direction: column; gap: 1rem; padding: 1.1rem 0.5rem 0.75rem 1.1rem; }
+  .mega__title { color: var(--c-navy); }
+  .mega__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+  .mega__item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    height: 100%;
+    padding: 1rem;
+    border-radius: var(--r-m);
+    text-decoration: none;
+    transition: background-color 0.3s;
+  }
+  .mega__item:hover,
+  .mega__item.is-first { background: var(--c-cream); }
+  .mega__item:hover { background: var(--c-cream); }
+  .mega__icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: var(--c-cream);
+    color: var(--c-navy);
+    transition: background-color 0.3s, transform 0.4s var(--ease);
+  }
+  .mega__item.is-first .mega__icon,
+  .mega__item:hover .mega__icon { background: var(--c-pink); transform: rotate(-6deg); }
+  .mega__text { display: flex; flex-direction: column; gap: 0.25rem; }
+  .mega__text strong { color: var(--c-navy); }
+  .mega__text span { opacity: 0.68; }
+  .mega__item:hover strong { color: var(--c-red); }
+  .mega__themes { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding-left: 0.25rem; }
+  .mega__themes > span { opacity: 0.6; margin-right: 0.25rem; }
+  .chip {
+    padding: 0.3rem 0.8rem;
+    border: 1px solid rgb(4 0 122 / 0.2);
+    border-radius: 8px;
+    font-size: 0.875rem;
+    color: var(--c-navy);
+    text-decoration: none;
+    transition: background-color 0.25s, color 0.25s;
+  }
+  .chip:hover { background: var(--c-navy); color: var(--c-white); }
+
+  .mega__feature {
+    position: relative;
+    display: flex;
+    min-height: 320px;
+    overflow: hidden;
+    border-radius: var(--r-m);
+    background: var(--c-navy);
+    color: var(--c-white);
+    isolation: isolate;
+  }
+  .mega__feature :global(img) {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.2s var(--ease);
+  }
+  .mega__feature::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(to top, rgb(4 0 122 / 0.96), rgb(4 0 122 / 0.7) 55%, rgb(4 0 122 / 0.15));
+  }
+  .mega__feature:hover :global(img) { transform: scale(1.06); }
+  .mega__feature-body { display: flex; flex-direction: column; align-items: flex-start; gap: 0.6rem; margin-top: auto; padding: 1.5rem; }
+  .mega__meta { opacity: 0.8; }
+
+  .mega__contact {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 10px;
+    padding: 0.9rem 1.5rem;
+    border-radius: 16px;
+    background: var(--c-cream);
+  }
+  .mega__contact p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.75rem; }
+  .mega__contact strong { color: var(--c-navy); font-size: 1rem; }
+  .mega__contact span { opacity: 0.75; }
+  .mega__contact a:not(.t-link) { color: inherit; }
+
+  /* Tiroir mobile */
+  .drawer { max-height: calc(100dvh - 8.5rem); overflow: auto; padding: 0.75rem; overscroll-behavior: contain; }
+  .drawer__list > li + li { border-top: 1px solid rgb(4 0 122 / 0.1); }
+  .drawer__single,
+  .drawer__group summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 0.75rem;
+    color: var(--c-navy);
+    text-decoration: none;
+    cursor: pointer;
+    list-style: none;
+  }
+  .drawer__group summary::-webkit-details-marker { display: none; }
+  .drawer__group summary :global(.drawer__chev) { transition: transform 0.35s var(--ease); }
+  .drawer__group[open] summary :global(.drawer__chev) { transform: rotate(180deg); }
+  .drawer__group ul { display: grid; gap: 2px; padding: 0 0 0.75rem; }
+  .drawer__group ul a {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.6rem 0.75rem;
+    border-radius: 12px;
+    color: var(--c-navy);
+    font-family: var(--font-display);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .drawer__group ul a:hover { background: var(--c-cream); }
+  .drawer__group .mega__icon { width: 40px; height: 40px; }
+  .drawer__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 0.75rem 0.5rem; }
+
+  @media (min-width: 1100px) {
+    .nav__list { display: flex; }
+    .nav__actions :global(.nav__cta) { display: inline-flex; }
+    .burger,
+    .drawer { display: none; }
+    .mega { display: block; }
+    .nav { padding-left: 1.75rem; }
+  }
+  @media (max-width: 1099.98px) {
+    .mega { display: none; }
+  }
+</style>

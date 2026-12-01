@@ -1,0 +1,65 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { solutions } from '../data/site';
+---
+
+<section class="solutions section" aria-labelledby="sol-title" data-solutions>
+  <header class="solutions__head">
+    <p class="t-meta" data-reveal>Nos solutions</p>
+    <h2 id="sol-title" class="t-h2" data-reveal style="--d:1">Quatre manières de travailler avec nous.</h2>
+  </header>
+  <div class="solutions__grid">
+    <ul class="rows">
+      {
+        solutions.map((s, i) => (
+          <li class="row" data-row data-active={i === 0 ? 'true' : 'false'} data-reveal style={`--d:${i}`}>
+            <a href={s.href}>
+              <span class="row__n t-meta">0{i + 1}</span>
+              <span class="row__main">
+                <span class="t-h3">{s.title}</span>
+                <span class="row__text">{s.text}</span>
+              </span>
+              <span class="row__go t-link">
+                Découvrir <Icon name="arrow" size={16} />
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="preview" aria-hidden="true">
+      {
+        solutions.map((s, i) => (
+          <div class="preview__item" data-preview data-active={i === 0 ? 'true' : 'false'}>
+            <Image src={s.img} alt="" widths={[480, 800]} sizes="(min-width:1000px) 30vw, 0px" loading="lazy" />
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .solutions__head { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 3rem; max-width: 40rem; }
+  .solutions__grid { display: grid; gap: 2rem; }
+  .rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgb(4 0 122 / 0.15); }
+  .row { border-bottom: 1px solid rgb(4 0 122 / 0.15); transition: background 0.4s var(--ease); }
+  .row a { display: grid; grid-template-columns: auto 1fr; gap: 0.5rem 1.25rem; padding: 1.5rem 1rem; text-decoration: none; color: inherit; align-items: start; }
+  .row[data-active='true'] { background: var(--c-cream); border-radius: var(--r-m); }
+  .row__n { color: var(--c-red); padding-top: 0.4rem; }
+  .row__main { display: flex; flex-direction: column; gap: 0.5rem; }
+  .row__main .t-h3 { color: var(--c-navy); }
+  .row__text { opacity: 0.7; max-width: 34rem; }
+  .row__go { grid-column: 2; display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.5rem; }
+  .preview { display: none; }
+  @media (min-width: 1000px) {
+    .solutions__grid { grid-template-columns: 1.4fr 0.8fr; gap: 3rem; align-items: start; }
+    .row a { grid-template-columns: 3rem 1fr auto; align-items: center; }
+    .row__go { grid-column: auto; margin: 0; }
+    .preview { display: block; position: sticky; top: 7rem; aspect-ratio: 4 / 5; border-radius: 24px; overflow: hidden; background: var(--c-cream); }
+    .preview__item { position: absolute; inset: 0; opacity: 0; transform: scale(1.06); transition: opacity 0.6s var(--ease), transform 0.9s var(--ease); }
+    .preview__item[data-active='true'] { opacity: 1; transform: none; }
+    .preview__item :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  }
+</style>

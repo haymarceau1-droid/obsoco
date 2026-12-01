@@ -1,0 +1,82 @@
+---
+import { Image } from 'astro:assets';
+import { img } from '../data/site';
+---
+
+<section class="about section" aria-labelledby="about-title">
+  <div class="about__text">
+    <p class="t-meta" data-reveal>Qui sommes-nous</p>
+    <h2 id="about-title" class="t-h2 about__lead" data-reveal style="--d:1">
+      Nous observons l'évolution des modes de vie, de la consommation et des attentes citoyennes
+      <span>pour aider entreprises et institutions à anticiper.</span>
+    </h2>
+    <p class="about__body" data-reveal style="--d:2">
+      Institut d'études indépendant, L'ObSoCo croise analyse quantitative, regard sociologique et prospective. Ses
+      travaux portent sur le travail, le temps, la consommation, les territoires, le numérique et la transition
+      écologique.
+    </p>
+    <a class="t-link" href="/a-propos/" data-reveal style="--d:3">Découvrir L'ObSoCo</a>
+  </div>
+
+  <div class="about__collage">
+    <figure class="about__main img-reveal" data-reveal="fade">
+      <Image
+        class="parallax"
+        src={img.village}
+        alt="Terrasse de café et vélo sur la place d'une petite ville"
+        widths={[480, 800, 1100]}
+        sizes="(min-width: 900px) 40vw, 90vw"
+      />
+    </figure>
+    <figure class="about__side img-reveal" data-reveal="fade" style="--d:2">
+      <Image
+        src={img.interview}
+        alt="Une chercheuse recueille le témoignage d'une habitante"
+        widths={[320, 560]}
+        sizes="(min-width: 900px) 18vw, 45vw"
+      />
+    </figure>
+    <p class="about__tag t-small" data-reveal="scale" style="--d:4">Entretiens, enquêtes, observatoires</p>
+  </div>
+</section>
+
+<style>
+  .about { display: grid; gap: 3.5rem; align-items: center; }
+  .about__text { display: flex; flex-direction: column; align-items: flex-start; gap: 1.75rem; }
+  .about__lead { font-weight: 500; font-size: clamp(1.7rem, 1.1rem + 2vw, 2.5rem); color: var(--c-navy); }
+  .about__lead span { color: rgb(25 25 25 / 0.35); }
+  .about__body { max-width: 34rem; opacity: 0.75; }
+
+  .about__collage { position: relative; padding-bottom: 3.5rem; }
+  .about__main { margin: 0 0 0 22%; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 24px; }
+  .about__main :global(img), .about__side :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .about__side {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 44%;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: 20px;
+    border: 8px solid var(--c-white);
+    box-sizing: content-box;
+    margin: 0 0 0 -8px;
+  }
+  .about__tag {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    padding: 0.6rem 0.9rem;
+    border-radius: var(--r-s);
+    background: var(--c-white);
+    color: var(--c-navy);
+    font-family: var(--font-display);
+    font-weight: 500;
+    box-shadow: 0 12px 30px -16px rgb(4 0 122 / 0.5);
+  }
+
+  @media (min-width: 900px) {
+    .about { grid-template-columns: 1.05fr 0.95fr; gap: 5rem; }
+    .about__main { margin-left: 24%; }
+  }
+</style>
