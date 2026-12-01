@@ -92,8 +92,7 @@ ul, ol { padding: 0; list-style: none; }
 .js [data-reveal] {
   opacity: 0;
   transform: translateY(44px);
-  filter: blur(6px);
-  transition: opacity 1.5s var(--ease-lux), transform 1.7s var(--ease-lux), filter 1.5s var(--ease-lux);
+  transition: opacity 1.5s var(--ease-lux), transform 1.7s var(--ease-lux);
   transition-delay: calc(var(--d, 0) * 150ms);
   will-change: opacity, transform;
 }
@@ -128,11 +127,3 @@ ul, ol { padding: 0; list-style: none; }
   .js [data-reveal], .js .img-reveal, .js .img-reveal img, .js .block, .js [data-split] .w > span { opacity: 1; transform: none; clip-path: none; filter: none; }
 }
 
-/* Parallaxe pilotée par le scroll (repli JS dans main.ts) */
-.parallax { transform: scale(1.1); }
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .parallax { animation: parallax linear both; animation-timeline: view(); animation-range: cover; }
-    @keyframes parallax { from { transform: translateY(-4%) scale(1.1); } to { transform: translateY(4%) scale(1.1); } }
-  }
-}

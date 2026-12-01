@@ -130,12 +130,6 @@ const lines = ['Comprendre les mutations de la', 'société et de la consommatio
     .hero__stat-body { align-items: flex-end; text-align: right; }
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      .hero__card { animation: hero-out linear both; animation-timeline: view(); animation-range: exit 0% exit 90%; }
-    }
-  }
-  @keyframes hero-out { to { transform: scale(0.94); border-radius: 56px; } }
   @keyframes rise { from { transform: translateY(108%); } to { transform: none; } }
   @keyframes fade-up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
   @keyframes hero-zoom { from { transform: scale(1.14); } to { transform: scale(1); } }

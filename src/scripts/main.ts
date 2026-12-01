@@ -24,31 +24,6 @@ const ioEnd = new IntersectionObserver(
   { threshold: 0.1 },
 );
 $$('.credit').forEach((el) => ioEnd.observe(el));
-/* Découpe des titres en mots */
-const splitWords = (root: HTMLElement) => {
-  let i = 0;
-  const walk = (node: Node) => {
-    [...node.childNodes].forEach((n) => {
-      if (n.nodeType === 3) {
-        const frag = document.createDocumentFragment();
-        (n.textContent ?? '').split(/([ \t\n]+)/).forEach((t) => {
-          if (!t) return;
-          if (/^[ \t\n]+$/.test(t)) return void frag.append(' ');
-          const w = document.createElement('span');
-          w.className = 'w';
-          const inner = document.createElement('span');
-          inner.style.setProperty('--wi', String(i++));
-          inner.textContent = t;
-          w.append(inner);
-          frag.append(w);
-        });
-        n.replaceWith(frag);
-      } else if (n.nodeType === 1) walk(n);
-    });
-  };
-  walk(root);
-};
-if (!reduce) $$('h2[data-reveal]').forEach((h) => { h.setAttribute('data-split', ''); splitWords(h); });
 
 $$('[data-reveal], .img-reveal, [data-bars], .block').forEach((el) => (reduce ? el.classList.add('is-in') : io.observe(el)));
 
@@ -192,21 +167,6 @@ document.querySelector<HTMLFormElement>('[data-newsletter]')?.addEventListener('
   msg.textContent = 'Merci ! Votre inscription a bien été prise en compte.';
   f.reset();
 });
-
-/* ---------- Parallaxe (repli JS si scroll-driven CSS absent) ---------- */
-if (!reduce && !CSS.supports('animation-timeline: view()')) {
-  const els = $$<HTMLElement>('.parallax');
-  const upd = () => {
-    for (const el of els) {
-      const r = el.getBoundingClientRect();
-      const p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
-      el.style.transform = `translateY(${(p * -24).toFixed(1)}px) scale(1.1)`;
-    }
-  };
-  addEventListener('scroll', upd, { passive: true });
-  upd();
-}
-
 
 /* ---------- Barres du footer : respiration + réaction au curseur ---------- */
 const barsEl = document.querySelector<HTMLElement>('[data-bars]');

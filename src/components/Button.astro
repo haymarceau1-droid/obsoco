@@ -22,7 +22,7 @@ const { href, variant = 'primary', class: cls, ...rest } = Astro.props;
   .btn {
     --sq-bg: var(--c-pink);
     --sq-fg: var(--c-navy);
-    display: inline-flex;
+    display: inline-flex; max-width: 100%;
     align-items: center;
     gap: 1.1rem;
     padding: 6px 6px 6px 1.4rem;
@@ -33,7 +33,6 @@ const { href, variant = 'primary', class: cls, ...rest } = Astro.props;
     font-size: 1rem;
     line-height: 1.2;
     text-decoration: none;
-    white-space: nowrap;
     cursor: pointer;
     transition: background-color 0.3s, border-color 0.3s, box-shadow 0.3s;
   }
