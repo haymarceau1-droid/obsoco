@@ -55,6 +55,7 @@ const year = new Date().getFullYear();
     <p class="foot__legal">
       <span>© {year} {site.name}</span>
       {legal.map(([label, href]) => <a href={href}>{label}</a>)}
+      <button type="button" class="foot__cookies" data-cookie-open>Gérer les cookies</button>
     </p>
     <a class="credit" href={site.credit.href} rel="noopener" target="_blank">
       <span class="credit__mark" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -98,6 +99,7 @@ const year = new Date().getFullYear();
 
   .foot__bottom { max-width: 1800px; margin-inline: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding: 1rem 1.25rem; background: var(--c-cream); border-radius: 0 0 var(--r-l) var(--r-l); font-size: 0.875rem; }
   .foot__legal { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 0; color: var(--c-ink); }
+  .foot__cookies { padding: 0; border: 0; background: none; font: inherit; color: var(--c-navy); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
   .foot__bottom a:not(.credit) { color: var(--c-navy); text-decoration: underline; text-underline-offset: 4px; }
   .credit { display: inline-flex; align-items: center; gap: 0.75rem; padding: 0.35rem 0.35rem 0.35rem 0.9rem; border-radius: 14px; background: var(--c-white); color: var(--c-ink); text-decoration: none; box-shadow: 0 1px 0 rgb(4 0 122 / 0.12); }
   .credit strong { color: var(--c-navy); }

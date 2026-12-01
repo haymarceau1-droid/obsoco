@@ -41,3 +41,7 @@ Textes et listes : `src/data/content.ts`. Gabarits : `src/layouts/Page.astro`, `
 ## Logos partenaires (bandeau sous le hero)
 
 Déposer les fichiers dans `src/assets/logos/` (svg de préférence, sinon png/webp) avec ces noms : `ademe`, `citeo`, `huttopia`, `syndicat-librairie-francaise`, `idheal`. Sans fichier, le nom du partenaire s'affiche en texte. Pour ajouter un partenaire : l'ajouter dans `src/components/Clients.astro`.
+
+## Cookies
+
+Bannière de consentement (`CookieBanner.astro`, `src/scripts/cookies.ts`) : choix mémorisé 6 mois dans le navigateur, lien « Gérer les cookies » dans le footer. Le site n'active aucun traceur : pour brancher une mesure d'audience ou un contenu externe, écouter l'évènement `consent:change` (`detail.analytics`, `detail.media`).

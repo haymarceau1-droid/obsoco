@@ -1,0 +1,137 @@
+---
+import Icon from './Icon.astro';
+
+const categories = [
+  { id: 'analytics', title: 'Mesure d’audience', text: 'Nous aide à comprendre comment le site est utilisé, de façon agrégée, pour l’améliorer.' },
+  { id: 'media', title: 'Contenus externes', text: 'Permet d’afficher des vidéos, podcasts et réseaux sociaux hébergés par des tiers.' },
+];
+---
+
+<div class="cookie" data-cookie role="dialog" aria-labelledby="cookie-title" aria-describedby="cookie-desc" hidden>
+  <div class="cookie__card">
+    <!-- Vue 1 : choix rapide -->
+    <div class="cookie__view" data-cookie-view="main">
+      <div class="cookie__head">
+        <span class="cookie__mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <h2 id="cookie-title" class="t-h4">Vos choix de cookies</h2>
+      </div>
+      <p id="cookie-desc" class="cookie__text">
+        Nous utilisons des cookies pour faire fonctionner le site et, avec votre accord, mesurer son audience et
+        afficher des contenus externes. Vous pouvez modifier votre choix à tout moment.
+        <a href="/politique-de-cookies/">En savoir plus</a>
+      </p>
+      <div class="cookie__actions">
+        <button type="button" class="cbtn cbtn--primary" data-cookie-accept>
+          <span>Tout accepter</span><span class="cbtn__sq" aria-hidden="true"><Icon name="arrow" size={14} /></span>
+        </button>
+        <button type="button" class="cbtn cbtn--outline" data-cookie-refuse>Tout refuser</button>
+        <button type="button" class="cookie__link" data-cookie-customize>Personnaliser</button>
+      </div>
+    </div>
+
+    <!-- Vue 2 : préférences -->
+    <div class="cookie__view" data-cookie-view="prefs" hidden>
+      <div class="cookie__head">
+        <button type="button" class="cookie__back" data-cookie-back aria-label="Retour">
+          <Icon name="chevron" size={16} class="cookie__back-ic" />
+        </button>
+        <h2 id="cookie-prefs-title" class="t-h4" tabindex="-1">Personnaliser</h2>
+      </div>
+      <ul class="cookie__list">
+        <li class="opt">
+          <div>
+            <p class="opt__t">Cookies nécessaires</p>
+            <p class="opt__d">Indispensables au fonctionnement du site et à la mémorisation de votre choix.</p>
+          </div>
+          <span class="opt__always">Toujours actifs</span>
+        </li>
+        {
+          categories.map((c) => (
+            <li class="opt">
+              <div>
+                <p class="opt__t" id={`lbl-${c.id}`}>{c.title}</p>
+                <p class="opt__d">{c.text}</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" role="switch" name={c.id} aria-labelledby={`lbl-${c.id}`} data-cookie-opt={c.id} />
+                <span class="switch__track" aria-hidden="true"><i></i></span>
+              </label>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="cookie__actions">
+        <button type="button" class="cbtn cbtn--primary" data-cookie-save>
+          <span>Enregistrer mes choix</span><span class="cbtn__sq" aria-hidden="true"><Icon name="arrow" size={14} /></span>
+        </button>
+        <button type="button" class="cbtn cbtn--outline" data-cookie-accept>Tout accepter</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .cookie {
+    position: fixed;
+    z-index: 80;
+    left: var(--inset);
+    right: var(--inset);
+    bottom: var(--inset);
+    display: flex;
+    justify-content: flex-start;
+    pointer-events: none;
+  }
+  .cookie[hidden] { display: none; }
+  .cookie__card {
+    pointer-events: auto;
+    width: min(100%, 27rem);
+    padding: 1.25rem;
+    border-radius: var(--r-m);
+    background: var(--c-white);
+    color: var(--c-ink);
+    box-shadow: 0 30px 70px -20px rgb(4 0 122 / 0.45), 0 0 0 1px rgb(4 0 122 / 0.08);
+    animation: cookie-in 1.1s var(--ease-lux) both;
+  }
+  .cookie.is-leaving .cookie__card { animation: cookie-out 0.6s var(--ease-lux) forwards; }
+  .cookie__view { display: flex; flex-direction: column; gap: 1rem; }
+  .cookie__view[hidden] { display: none; }
+  .cookie__head { display: flex; align-items: center; gap: 0.75rem; }
+  .cookie__head h2 { color: var(--c-navy); margin: 0; }
+  .cookie__head h2:focus { outline: none; }
+  .cookie__mark { display: inline-flex; align-items: flex-end; gap: 3px; flex: none; width: 2.25rem; height: 2.25rem; padding: 0.5rem; border-radius: 10px; background: var(--c-cream); }
+  .cookie__mark i { width: 4px; border-radius: 2px 2px 0 0; background: var(--c-navy); }
+  .cookie__mark i:nth-child(1) { height: 45%; } .cookie__mark i:nth-child(2) { height: 100%; background: var(--c-red); } .cookie__mark i:nth-child(3) { height: 70%; background: var(--c-pink); }
+  .cookie__text { margin: 0; font-size: 0.9rem; line-height: 1.55; opacity: 0.8; }
+  .cookie__text a { color: var(--c-navy); text-underline-offset: 3px; white-space: nowrap; }
+
+  .cookie__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+  .cbtn { display: inline-flex; align-items: center; gap: 0.9rem; padding: 5px 5px 5px 1.1rem; min-height: 2.75rem; border-radius: 12px; border: 1.5px solid transparent; font: inherit; font-family: var(--font-display); font-weight: 600; font-size: 0.95rem; line-height: 1.2; cursor: pointer; transition: background-color 0.3s, border-color 0.3s, color 0.3s; }
+  .cbtn--primary { background: var(--c-navy); color: var(--c-white); }
+  .cbtn--primary:hover { background: #0a07a0; }
+  .cbtn--outline { background: transparent; color: var(--c-navy); border-color: var(--c-navy); padding-right: 1.1rem; }
+  .cbtn--outline:hover { background: rgb(4 0 122 / 0.06); }
+  .cbtn__sq { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 9px; background: var(--c-pink); color: var(--c-navy); }
+  .cookie__link { margin-left: auto; padding: 0.5rem; border: 0; background: none; font: inherit; font-family: var(--font-display); font-weight: 600; font-size: 0.95rem; color: var(--c-navy); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+  .cookie__link:hover { color: var(--c-red); }
+  .cbtn:focus-visible, .cookie__link:focus-visible, .cookie__back:focus-visible, .switch input:focus-visible + .switch__track { outline: 3px solid var(--c-sky); outline-offset: 2px; }
+
+  .cookie__back { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border: 0; border-radius: 10px; background: var(--c-cream); color: var(--c-navy); cursor: pointer; }
+  .cookie__back :global(.cookie__back-ic) { rotate: 90deg; }
+  .cookie__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border-top: 1px solid rgb(4 0 122 / 0.12); }
+  .opt { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.9rem 0; border-bottom: 1px solid rgb(4 0 122 / 0.12); }
+  .opt__t { margin: 0 0 0.15rem; font-family: var(--font-display); font-weight: 600; color: var(--c-navy); }
+  .opt__d { margin: 0; font-size: 0.82rem; line-height: 1.45; opacity: 0.7; }
+  .opt__always { flex: none; padding: 0.3rem 0.6rem; border-radius: 8px; background: var(--c-cream); font-size: 0.75rem; font-family: var(--font-display); font-weight: 600; color: var(--c-navy); }
+
+  .switch { position: relative; flex: none; cursor: pointer; }
+  .switch input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .switch__track { display: block; width: 3rem; height: 1.75rem; padding: 3px; border-radius: 10px; background: rgb(4 0 122 / 0.18); transition: background-color 0.4s var(--ease-lux); }
+  .switch__track i { display: block; width: 1.25rem; height: 1.25rem; border-radius: 7px; background: var(--c-white); box-shadow: 0 1px 3px rgb(0 0 0 / 0.25); transition: transform 0.5s var(--ease-lux); }
+  .switch input:checked + .switch__track { background: var(--c-navy); }
+  .switch input:checked + .switch__track i { transform: translateX(1.25rem); background: var(--c-pink); }
+
+  @keyframes cookie-in { from { opacity: 0; transform: translateY(32px) scale(0.97); } to { opacity: 1; transform: none; } }
+  @keyframes cookie-out { to { opacity: 0; transform: translateY(24px); } }
+  @media (max-width: 560px) { .cookie__card { width: 100%; } .cbtn { flex: 1 1 auto; justify-content: space-between; } .cookie__link { margin: 0 auto; } }
+  @media (prefers-reduced-motion: reduce) { .cookie__card { animation: none; } }
+</style>
