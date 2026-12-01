@@ -35,6 +35,11 @@ const lines = ['Comprendre les', 'mutations de la', 'société et de la', 'conso
           }
         </h1>
         <p class="t-lead hero__lead">Accompagner les stratégies d'adaptation.</p>
+        <p class="hero__body">
+          Société d'études et de conseil en stratégie, L'ObSoCo développe de nouveaux concepts et grilles de lecture
+          pour aider les acteurs économiques et institutionnels à comprendre les évolutions de la société et à s'y
+          adapter.
+        </p>
         <div class="hero__cta">
           <Button href="/nos-solutions-observatoires/" variant="white">Découvrir nos solutions</Button>
           <Button href="/nos-publications/" variant="ghost">Nos publications</Button>
@@ -98,7 +103,8 @@ const lines = ['Comprendre les', 'mutations de la', 'société et de la', 'conso
   .line { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
   .line > span { display: block; animation: rise 1.7s var(--ease-lux) both; animation-delay: calc(0.3s + var(--i) * 0.16s); }
   .hero__lead { max-width: 34rem; opacity: 0; animation: fade-up 1.6s var(--ease-lux) 1.2s forwards; }
-  .hero__cta { display: flex; flex-wrap: wrap; gap: 0.75rem; opacity: 0; animation: fade-up 1.6s var(--ease-lux) 1.4s forwards; }
+  .hero__body { max-width: 36rem; margin: -0.5rem 0 0; font-size: 1.0625rem; line-height: 1.6; opacity: 0; animation: fade-up 1.6s var(--ease-lux) 1.35s forwards; }
+  .hero__cta { display: flex; flex-wrap: wrap; gap: 0.75rem; opacity: 0; animation: fade-up 1.6s var(--ease-lux) 1.55s forwards; }
 
   .hero__stat {
     display: flex;
@@ -141,6 +147,6 @@ const lines = ['Comprendre les', 'mutations de la', 'société et de la', 'conso
   @keyframes hero-zoom { from { transform: scale(1.14); } to { transform: scale(1); } }
 
   @media (prefers-reduced-motion: reduce) {
-    .hero__lead, .hero__cta, .hero__stat { opacity: 1; }
+    .hero__lead, .hero__body, .hero__cta, .hero__stat { opacity: 1; }
   }
 </style>
