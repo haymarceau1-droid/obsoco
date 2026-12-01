@@ -4,6 +4,7 @@ import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { clientGroups } from '../data/content';
 import { img } from '../data/site';
+const slug = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 ---
 
 <Page title="Nos clients" description="Quelques-uns des clients et sponsors de L'ObSoCo : distribution, banque et assurance, institutions publiques, immobilier, agroalimentaire, médias.">
@@ -11,7 +12,7 @@ import { img } from '../data/site';
   <section class="section clients" aria-label="Clients par secteur">
     {
       clientGroups.map((g, i) => (
-        <div class="grp" data-reveal style={`--d:${i % 2}`}>
+        <div class="grp" id={slug(g.title)} data-reveal style={`--d:${i % 2}`}>
           <h2 class="t-h4">{g.title}</h2>
           <ul>{g.names.map((n) => <li>{n}</li>)}</ul>
         </div>

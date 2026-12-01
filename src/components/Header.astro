@@ -15,8 +15,8 @@ import { nav, themes, site } from '../data/site';
       <ul class="nav__list">
         {
           nav.map((entry) => (
-            <li class="nav__item" data-menu-item={entry.items ? entry.id : undefined}>
-              {entry.items ? (
+            <li class="nav__item" data-menu-item={entry.columns ? entry.id : undefined}>
+              {entry.columns ? (
                 <button
                   type="button"
                   class="nav__link"
@@ -54,70 +54,40 @@ import { nav, themes, site } from '../data/site';
 
     {
       nav
-        .filter((e) => e.items)
+        .filter((e) => e.columns)
         .map((entry) => (
           <div class="mega" id={`mega-${entry.id}`} data-mega={entry.id}>
-            <div class="mega__top">
-              <div class="mega__links">
-                <p class="mega__title t-h3">{entry.title}</p>
-                <ul class="mega__grid">
-                  {entry.items!.map((item, i) => (
-                    <li>
-                      <a class:list={['mega__item', { 'is-first': i === 0 }]} href={item.href}>
-                        <span class="mega__icon">
-                          <Icon name={item.icon as any} size={22} />
-                        </span>
-                        <span class="mega__text">
-                          <strong class="t-h4">{item.title}</strong>
-                          <span class="t-small">{item.desc}</span>
-                        </span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-                {entry.themes && (
-                  <div class="mega__themes">
-                    <span class="t-small">Par thème&nbsp;:</span>
-                    {themes.map((t) => (
-                      <a class="chip" href="/nos-publications/">
-                        {t}
-                      </a>
-                    ))}
-                  </div>
-                )}
+            <div class="mega__main">
+              <ul class="mega__cols" style={`--n:${entry.columns!.length}`}>
+                {entry.columns!.map((col) => (
+                  <li class="mcol">
+                    <a class="mcol__tile" href={col.href}>
+                      <Image src={col.img} alt="" widths={[320, 520]} sizes="(min-width: 1100px) 22vw, 0px" loading="lazy" />
+                      <span class="mcol__label">{col.title}</span>
+                    </a>
+                    {col.links && (
+                      <ul class="mcol__links">
+                        {col.links.map(([label, href]) => (
+                          <li><a href={href}>{label}</a></li>
+                        ))}
+                      </ul>
+                    )}
+                    {col.desc && <p class="mcol__desc">{col.desc}</p>}
+                  </li>
+                ))}
+              </ul>
+              <aside class="mega__aside">
+                <p class="t-h4">Un projet d'étude&nbsp;?</p>
+                <p class="t-small">Appelez-nous au <a href={site.phoneHref}>{site.phone}</a> ou écrivez-nous.</p>
+                <a class="t-link" href="/contacts-nous-contacter/">Nous contacter</a>
+              </aside>
+            </div>
+            {entry.themes && (
+              <div class="mega__themes">
+                <span class="t-small">Par thème&nbsp;:</span>
+                {themes.map((t) => (<a class="chip" href="/nos-publications/">{t}</a>))}
               </div>
-
-              {entry.feature && (
-                <div class="mega__feature">
-                  <Image
-                    src={entry.feature.img}
-                    alt=""
-                    widths={[480, 800]}
-                    sizes="(min-width: 1100px) 400px, 0px"
-                    loading="lazy"
-                  />
-                  <div class="mega__feature-body">
-                    <p class="t-small mega__meta">{entry.feature.meta}</p>
-                    <p class="t-h3">{entry.feature.title}</p>
-                    <Button href={entry.feature.href} variant="white">
-                      {entry.feature.cta}
-                    </Button>
-                  </div>
-                </div>
-              )}
-            </div>
-
-            <div class="mega__contact">
-              <p class="t-small">
-                <strong class="t-h4">Un projet d'étude&nbsp;?</strong>
-                <span>
-                  Appelez-nous au <a href={site.phoneHref}>{site.phone}</a> ou écrivez-nous.
-                </span>
-              </p>
-              <a class="t-link" href="/contacts-nous-contacter/">
-                Nous contacter
-              </a>
-            </div>
+            )}
           </div>
         ))
     }
@@ -127,20 +97,18 @@ import { nav, themes, site } from '../data/site';
         {
           nav.map((entry) => (
             <li>
-              {entry.items ? (
+              {entry.columns ? (
                 <details class="drawer__group">
                   <summary>
                     <span class="t-h3">{entry.label}</span>
                     <Icon name="chevron" size={20} class="drawer__chev" />
                   </summary>
                   <ul>
-                    {entry.items.map((item) => (
+                    {entry.columns.map((col) => (
                       <li>
-                        <a href={item.href}>
-                          <span class="mega__icon">
-                            <Icon name={item.icon as any} size={20} />
-                          </span>
-                          <span>{item.title}</span>
+                        <a href={col.href}>
+                          <Image src={col.img} alt="" widths={[96, 160]} sizes="48px" loading="lazy" />
+                          <span>{col.title}</span>
                         </a>
                       </li>
                     ))}
@@ -285,99 +253,30 @@ import { nav, themes, site } from '../data/site';
     transition: opacity 0.35s var(--ease), transform 0.45s var(--ease), visibility 0s;
   }
 
-  /* Mega menu */
-  .mega { display: none; padding: 10px; }
-  .mega__top { display: grid; grid-template-columns: 1fr minmax(300px, 400px); gap: 10px; }
-  .mega__links { display: flex; flex-direction: column; gap: 1rem; padding: 1.1rem 0.5rem 0.75rem 1.1rem; }
-  .mega__title { color: var(--c-navy); }
-  .mega__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
-  .mega__item {
-    display: flex;
-    align-items: flex-start;
-    gap: 1rem;
-    height: 100%;
-    padding: 1rem;
-    border-radius: var(--r-m);
-    text-decoration: none;
-    transition: background-color 0.3s;
-  }
-  .mega__item:hover,
-  .mega__item.is-first { background: var(--c-cream); }
-  .mega__item:hover { background: var(--c-cream); }
-  .mega__icon {
-    display: grid;
-    place-items: center;
-    flex: none;
-    width: 46px;
-    height: 46px;
-    border-radius: 12px;
-    background: var(--c-cream);
-    color: var(--c-navy);
-    transition: background-color 0.3s, transform 0.4s var(--ease);
-  }
-  .mega__item.is-first .mega__icon,
-  .mega__item:hover .mega__icon { background: var(--c-pink); transform: rotate(-6deg); }
-  .mega__text { display: flex; flex-direction: column; gap: 0.25rem; }
-  .mega__text strong { color: var(--c-navy); }
-  .mega__text span { opacity: 0.68; }
-  .mega__item:hover strong { color: var(--c-red); }
-  .mega__themes { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding-left: 0.25rem; }
+  /* Mega menu : rangée de vignettes photo + sous-liens */
+  .mega { display: none; padding: 1.25rem; }
+  .mega__main { display: flex; gap: 1.5rem; }
+  .mega__cols { flex: 1; min-width: 0; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 1rem; max-width: calc(var(--n) * 19rem); }
+  .mcol { display: flex; flex-direction: column; gap: 0.9rem; min-width: 0; }
+  .mcol__tile { position: relative; display: block; aspect-ratio: 16 / 11; overflow: hidden; border-radius: 14px; background: var(--c-navy); color: var(--c-white); text-decoration: none; isolation: isolate; }
+  .mcol__tile :global(img) { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-lux); }
+  .mcol__tile::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgb(4 0 122 / 0.85), rgb(4 0 122 / 0.1) 65%); }
+  .mcol__tile:hover :global(img) { transform: scale(1.06); }
+  .mcol__label { position: absolute; left: 0.9rem; right: 0.9rem; bottom: 0.75rem; font-family: var(--font-display); font-weight: 600; font-size: 1rem; line-height: 1.2; }
+  .mcol__links { list-style: none; margin: 0; padding: 0 0.25rem; display: flex; flex-direction: column; gap: 0.55rem; }
+  .mcol__links a { font-size: 0.875rem; line-height: 1.35; color: rgb(25 25 25 / 0.62); text-decoration: none; transition: color 0.25s; }
+  .mcol__links a:hover { color: var(--c-navy); text-decoration: underline; text-underline-offset: 3px; }
+  .mcol__desc { margin: 0; padding: 0 0.25rem; font-size: 0.875rem; line-height: 1.4; color: rgb(25 25 25 / 0.62); }
+  .mega__aside { display: none; flex: none; width: 15rem; flex-direction: column; align-items: flex-start; gap: 0.6rem; padding: 1.25rem; border-radius: 16px; background: var(--c-cream); align-self: stretch; }
+  .mega__aside .t-h4 { color: var(--c-navy); margin: 0; }
+  .mega__aside p { margin: 0; }
+  .mega__aside a:not(.t-link) { color: var(--c-navy); }
+  .mega__aside .t-link { margin-top: auto; }
+  .mega__themes { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid rgb(4 0 122 / 0.1); }
   .mega__themes > span { opacity: 0.6; margin-right: 0.25rem; }
-  .chip {
-    padding: 0.3rem 0.8rem;
-    border: 1px solid rgb(4 0 122 / 0.2);
-    border-radius: 8px;
-    font-size: 0.875rem;
-    color: var(--c-navy);
-    text-decoration: none;
-    transition: background-color 0.25s, color 0.25s;
-  }
+  .chip { padding: 0.3rem 0.8rem; border: 1px solid rgb(4 0 122 / 0.2); border-radius: 8px; font-size: 0.875rem; color: var(--c-navy); text-decoration: none; transition: background-color 0.25s, color 0.25s; }
   .chip:hover { background: var(--c-navy); color: var(--c-white); }
-
-  .mega__feature {
-    position: relative;
-    display: flex;
-    min-height: 320px;
-    overflow: hidden;
-    border-radius: var(--r-m);
-    background: var(--c-navy);
-    color: var(--c-white);
-    isolation: isolate;
-  }
-  .mega__feature :global(img) {
-    position: absolute;
-    inset: 0;
-    z-index: -2;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 1.2s var(--ease);
-  }
-  .mega__feature::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: linear-gradient(to top, rgb(4 0 122 / 0.96), rgb(4 0 122 / 0.7) 55%, rgb(4 0 122 / 0.15));
-  }
-  .mega__feature:hover :global(img) { transform: scale(1.06); }
-  .mega__feature-body { display: flex; flex-direction: column; align-items: flex-start; gap: 0.6rem; margin-top: auto; padding: 1.5rem; }
-  .mega__meta { opacity: 0.8; }
-
-  .mega__contact {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    margin-top: 10px;
-    padding: 0.9rem 1.5rem;
-    border-radius: 16px;
-    background: var(--c-cream);
-  }
-  .mega__contact p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.75rem; }
-  .mega__contact strong { color: var(--c-navy); font-size: 1rem; }
-  .mega__contact span { opacity: 0.75; }
-  .mega__contact a:not(.t-link) { color: inherit; }
+  @media (min-width: 1300px) { .mega__aside { display: flex; } }
 
   /* Tiroir mobile */
   .drawer { max-height: calc(100dvh - 8.5rem); overflow: auto; padding: 0.75rem; overscroll-behavior: contain; }
@@ -409,7 +308,7 @@ import { nav, themes, site } from '../data/site';
     text-decoration: none;
   }
   .drawer__group ul a:hover { background: var(--c-cream); }
-  .drawer__group .mega__icon { width: 40px; height: 40px; }
+  .drawer__group ul a :global(img) { width: 48px; height: 48px; object-fit: cover; border-radius: 12px; }
   .drawer__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 0.75rem 0.5rem; }
 
   @media (min-width: 1100px) {

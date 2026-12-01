@@ -29,14 +29,12 @@ export const site = {
 
 export const themes = ['Travail', 'Temps', 'Consommation', 'Territoires', 'Numérique', 'Transition écologique'];
 
-export type MegaItem = { icon: string; title: string; desc: string; href: string };
+export type MegaColumn = { title: string; href: string; img: ImageMetadata; desc?: string; links?: [string, string][] };
 export type NavEntry = {
   id: string;
   label: string;
   href: string;
-  title?: string;
-  items?: MegaItem[];
-  feature?: { img: ImageMetadata; meta: string; title: string; cta: string; href: string };
+  columns?: MegaColumn[];
   themes?: boolean;
 };
 
@@ -45,52 +43,44 @@ export const nav: NavEntry[] = [
     id: 'a-propos',
     label: 'À propos',
     href: '/a-propos/',
-    title: 'À propos',
-    items: [
-      { icon: 'info', title: 'À propos', desc: "Notre approche, entre analyse quantitative, sociologie et prospective.", href: '/a-propos/' },
-      { icon: 'users', title: "L'équipe", desc: "Les chercheurs et consultants de L'ObSoCo.", href: '/lequipe/' },
-      { icon: 'building', title: 'Nos clients', desc: "Les entreprises et institutions que nous accompagnons.", href: '/nos-clients/' },
-      { icon: 'join', title: 'Nous rejoindre', desc: 'Offres et candidatures spontanées.', href: '/contacts-nous-rejoindre/' },
+    columns: [
+      { title: 'À propos', href: '/a-propos/', img: village, links: [['Notre vision', '/a-propos/#vision'], ['Notre vocation', '/a-propos/#vocation'], ['Notre expertise', '/a-propos/#expertise']] },
+      { title: "L'équipe", href: '/lequipe/', img: workshop, desc: 'Chercheurs, consultants et statisticiens.' },
+      { title: 'Nos clients', href: '/nos-clients/', img: conf, links: [['Commerce et distribution', '/nos-clients/#commerce-et-distribution'], ['Banque et assurance', '/nos-clients/#banque-finance-et-assurance'], ['Institutions publiques', '/nos-clients/#institutions-et-organismes-publics'], ['Agroalimentaire', '/nos-clients/#agroalimentaire-et-industrie']] },
+      { title: 'Nous rejoindre', href: '/contacts-nous-rejoindre/', img: interview, desc: 'Candidatures et offres.' },
     ],
-    feature: { img: workshop, meta: "Le Cercle de L'ObSoCo", title: "Un espace d'échange entre décideurs, chercheurs et experts.", cta: 'Découvrir le Cercle', href: '/le-cercle-de-lobsoco/' },
   },
   {
     id: 'solutions',
     label: 'Nos solutions',
     href: '/nos-solutions-observatoires/',
-    title: 'Nos solutions',
-    items: [
-      { icon: 'chart', title: 'Observatoires', desc: 'Des baromètres récurrents pour suivre les évolutions dans la durée.', href: '/nos-solutions-observatoires/' },
-      { icon: 'search', title: 'Études & dispositifs ad hoc', desc: 'Des enquêtes sur mesure, quantitatives et qualitatives.', href: '/nos-solutions-etudes-adhoc/' },
-      { icon: 'compass', title: 'Conseil en stratégie', desc: 'Traduire les tendances de fond en choix stratégiques.', href: '/nos-solutions-conseil/' },
-      { icon: 'screen', title: 'Conférences & interventions', desc: 'Prises de parole et formations pour vos équipes.', href: '/nos-solutions-interventions/' },
+    columns: [
+      { title: 'Observatoires', href: '/nos-solutions-observatoires/', img: village, links: [['Rapport à l’alimentation', '/nos-solutions-observatoires/'], ['Consommation responsable', '/nos-solutions-observatoires/'], ['Huttopia des vacances', '/nos-solutions-observatoires/'], ['Perspectives utopiques', '/nos-solutions-observatoires/']] },
+      { title: 'Études & dispositifs ad hoc', href: '/nos-solutions-etudes-adhoc/', img: interview, links: [['Baromètre du pouvoir d’achat', '/nos-solutions-etudes-adhoc/'], ['Boussole de la Proximité', '/nos-solutions-etudes-adhoc/'], ['Trust Pack', '/nos-solutions-etudes-adhoc/'], ['Veille stratégique', '/nos-solutions-etudes-adhoc/']] },
+      { title: 'Conseil en stratégie', href: '/nos-solutions-conseil/', img: workshop, links: [['Modèles économiques', '/nos-solutions-conseil/'], ['Repositionnement', '/nos-solutions-conseil/'], ['Raison d’être', '/nos-solutions-conseil/'], ['Behavior change', '/nos-solutions-conseil/']] },
+      { title: 'Conférences & interventions', href: '/nos-solutions-interventions/', img: conf, links: [['Conférences', '/nos-solutions-interventions/'], ['Workshops', '/nos-solutions-interventions/'], ['Formation', '/nos-solutions-interventions/'], ['Coaching de dirigeants', '/nos-solutions-interventions/']] },
     ],
-    feature: { img: conf, meta: 'Conférences & interventions', title: "Faire intervenir L'ObSoCo auprès de vos équipes.", cta: 'En savoir plus', href: '/nos-solutions-interventions/' },
   },
   {
     id: 'publications',
     label: 'Nos publications',
     href: '/nos-publications/',
-    title: 'Nos publications',
-    items: [
-      { icon: 'doc', title: 'Nos publications', desc: 'Études, observatoires et rapports.', href: '/nos-publications/' },
-      { icon: 'mic', title: "Les Podcasts de L'ObSoCo", desc: 'Nos analyses à écouter.', href: '/nos-publications-podcasts/' },
-      { icon: 'eye', title: "Le Coup d'œil hebdo", desc: 'Un éclairage rapide chaque semaine.', href: '/le-coup-d-oeil-hebdo-de-l-obsoco/' },
-      { icon: 'news', title: "L'ObSoCo dans les médias", desc: 'Interviews, tribunes et citations.', href: '/nos-publications-dans-les-medias/' },
-    ],
     themes: true,
-    feature: { img: heat, meta: 'Étude · 27/11/2026', title: `«${NB}On a eu chaud${NB}!${NB}»`, cta: "Lire l'étude", href: '/on-a-eu-chaud/' },
+    columns: [
+      { title: 'Nos publications', href: '/nos-publications/', img: heat, links: [['Études', '/nos-publications/'], ['Observatoires', '/nos-publications/'], ['Dispositifs', '/nos-publications/'], ['Communiqués de presse', '/nos-publications/']] },
+      { title: 'Podcasts', href: '/nos-publications-podcasts/', img: podcast, links: [['Tous les épisodes', '/nos-publications-podcasts/'], ['Société et consommation', '/nos-publications-podcasts/']] },
+      { title: "Coup d'œil hebdo", href: '/le-coup-d-oeil-hebdo-de-l-obsoco/', img: books, desc: 'Un constat chaque semaine.' },
+      { title: 'Dans les médias', href: '/nos-publications-dans-les-medias/', img: thrift, desc: 'Presse, radio et télévision.' },
+    ],
   },
   {
     id: 'cercle',
     label: 'Le Cercle',
     href: '/le-cercle-de-lobsoco/',
-    title: 'Le Cercle',
-    items: [
-      { icon: 'users', title: 'Présentation', desc: "Un cercle d'échange entre décideurs, chercheurs et experts.", href: '/le-cercle-de-lobsoco/' },
-      { icon: 'doc', title: 'Le blog du Cercle', desc: "Les contributions et analyses des membres du Cercle.", href: '/le-blog-du-cercle-de-lobsoco/' },
+    columns: [
+      { title: 'Le Cercle', href: '/le-cercle-de-lobsoco/', img: interview, links: [['Qui sommes-nous', '/le-cercle-de-lobsoco/#who'], ['Nos activités', '/le-cercle-de-lobsoco/#activities']] },
+      { title: 'Le blog du Cercle', href: '/le-blog-du-cercle-de-lobsoco/', img: books, desc: 'Les analyses des chercheurs du Cercle.' },
     ],
-    feature: { img: interview, meta: 'Le Cercle', title: 'Échanger avec ceux qui observent la société.', cta: 'Découvrir le Cercle', href: '/le-cercle-de-lobsoco/' },
   },
   { id: 'contacts', label: 'Contacts', href: '/contacts-nous-contacter/' },
 ];
