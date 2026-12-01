@@ -12,6 +12,18 @@ const io = new IntersectionObserver(
   },
   { rootMargin: '0px 0px -10% 0px', threshold: 0.1 },
 );
+/* Éléments collés au bas de page : pas de marge, sinon ils ne s'affichent jamais */
+const ioEnd = new IntersectionObserver(
+  (entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      e.target.classList.add('is-in');
+      ioEnd.unobserve(e.target);
+    }
+  },
+  { threshold: 0.1 },
+);
+$$('.credit').forEach((el) => ioEnd.observe(el));
 /* Découpe des titres en mots */
 const splitWords = (root: HTMLElement) => {
   let i = 0;
