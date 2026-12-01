@@ -45,6 +45,7 @@ const fmt = new Intl.NumberFormat('fr-FR');
 $$('[data-count]').forEach((el) => {
   const target = Number(el.dataset.count);
   if (reduce || !target) return;
+  el.textContent = '0';
   const run = () => {
     const t0 = performance.now();
     const dur = 2800;
@@ -261,3 +262,15 @@ document.querySelector<HTMLFormElement>('[data-contact]')?.addEventListener('sub
   f.querySelector<HTMLElement>('[data-msg]')!.textContent = 'Merci ! Votre message a bien été pris en compte.';
   f.reset();
 });
+
+
+/* ---------- Vidéo du hero : pause hors écran / mouvement réduit ---------- */
+const heroVideo = document.querySelector<HTMLVideoElement>('[data-hero-video]');
+if (heroVideo) {
+  if (reduce) {
+    heroVideo.removeAttribute('autoplay');
+    heroVideo.pause();
+  } else {
+    new IntersectionObserver(([e]) => (e.isIntersecting ? heroVideo.play().catch(() => {}) : heroVideo.pause()), { threshold: 0.05 }).observe(heroVideo);
+  }
+}

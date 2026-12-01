@@ -1,22 +1,26 @@
 ---
-import { Image } from 'astro:assets';
 import Button from './Button.astro';
-import { img } from '../data/site';
 
 const lines = ['Comprendre les', 'mutations de la', 'société et de la', 'consommation.'];
 ---
 
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero__card">
-    <Image
+    <video
       class="hero__img"
-      src={img.hero}
-      alt=""
-      widths={[768, 1280, 1920, 2560]}
-      sizes="100vw"
-      loading="eager"
-      fetchpriority="high"
-    />
+      data-hero-video
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+      poster="/video/hero-poster.jpg"
+      aria-hidden="true"
+      tabindex="-1"
+    >
+      <source src="/video/hero-720.mp4" type="video/mp4" media="(max-width: 800px)" />
+      <source src="/video/hero.mp4" type="video/mp4" />
+    </video>
     <div class="hero__shade" aria-hidden="true"></div>
 
     <div class="hero__content">
@@ -65,7 +69,7 @@ const lines = ['Comprendre les', 'mutations de la', 'société et de la', 'conso
     overflow: hidden;
     isolation: isolate;
   }
-  .hero__card :global(.hero__img) {
+  .hero__card .hero__img {
     position: absolute;
     inset: 0;
     z-index: -2;
@@ -79,7 +83,7 @@ const lines = ['Comprendre les', 'mutations de la', 'société et de la', 'conso
     inset: 0;
     z-index: -1;
     background:
-      linear-gradient(to right, rgb(4 0 122 / 0.85), rgb(4 0 122 / 0.15) 65%),
+      linear-gradient(to right, rgb(4 0 122 / 0.8), rgb(4 0 122 / 0.28) 65%),
       linear-gradient(to top, rgb(4 0 122 / 0.9), rgb(4 0 122 / 0) 55%);
   }
 
