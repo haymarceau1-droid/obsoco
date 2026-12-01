@@ -72,7 +72,7 @@ const lines = ['Comprendre les', 'mutations de la', 'société et de la', 'conso
     width: 100%;
     height: 100%;
     object-fit: cover;
-    animation: hero-zoom 2.6s var(--ease) both;
+    animation: hero-zoom 4s var(--ease-lux) both;
   }
   .hero__shade {
     position: absolute;
@@ -92,9 +92,9 @@ const lines = ['Comprendre les', 'mutations de la', 'société et de la', 'conso
   .hero__text { display: flex; flex-direction: column; align-items: flex-start; gap: 1.5rem; max-width: 52rem; }
   .hero__title { font-size: clamp(2.4rem, 0.9rem + 5.9vw, 5.25rem); }
   .line { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
-  .line > span { display: block; animation: rise 1.1s var(--ease) both; animation-delay: calc(0.15s + var(--i) * 0.11s); }
-  .hero__lead { max-width: 34rem; opacity: 0; animation: fade-up 1s var(--ease) 0.7s forwards; }
-  .hero__cta { display: flex; flex-wrap: wrap; gap: 0.75rem; opacity: 0; animation: fade-up 1s var(--ease) 0.85s forwards; }
+  .line > span { display: block; animation: rise 1.7s var(--ease-lux) both; animation-delay: calc(0.3s + var(--i) * 0.16s); }
+  .hero__lead { max-width: 34rem; opacity: 0; animation: fade-up 1.6s var(--ease-lux) 1.2s forwards; }
+  .hero__cta { display: flex; flex-wrap: wrap; gap: 0.75rem; opacity: 0; animation: fade-up 1.6s var(--ease-lux) 1.4s forwards; }
 
   .hero__stat {
     display: flex;
@@ -109,7 +109,7 @@ const lines = ['Comprendre les', 'mutations de la', 'société et de la', 'conso
     color: var(--c-navy);
     text-decoration: none;
     opacity: 0;
-    animation: fade-up 1s var(--ease) 1s forwards;
+    animation: fade-up 1.6s var(--ease-lux) 1.6s forwards;
     transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
   }
   .hero__stat:hover { transform: translateY(-6px); box-shadow: 0 24px 50px -20px rgb(0 0 40 / 0.55); }
@@ -126,6 +126,12 @@ const lines = ['Comprendre les', 'mutations de la', 'société et de la', 'conso
     .hero__stat-body { align-items: flex-end; text-align: right; }
   }
 
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .hero__card { animation: hero-out linear both; animation-timeline: view(); animation-range: exit 0% exit 90%; }
+    }
+  }
+  @keyframes hero-out { to { transform: scale(0.94); border-radius: 56px; } }
   @keyframes rise { from { transform: translateY(108%); } to { transform: none; } }
   @keyframes fade-up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
   @keyframes hero-zoom { from { transform: scale(1.14); } to { transform: scale(1); } }

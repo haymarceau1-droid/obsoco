@@ -10,9 +10,35 @@ const io = new IntersectionObserver(
       io.unobserve(e.target);
     }
   },
-  { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+  { rootMargin: '0px 0px -10% 0px', threshold: 0.1 },
 );
-$$('[data-reveal], .img-reveal, [data-bars]').forEach((el) => (reduce ? el.classList.add('is-in') : io.observe(el)));
+/* Découpe des titres en mots */
+const splitWords = (root: HTMLElement) => {
+  let i = 0;
+  const walk = (node: Node) => {
+    [...node.childNodes].forEach((n) => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        (n.textContent ?? '').split(/([ \t\n]+)/).forEach((t) => {
+          if (!t) return;
+          if (/^[ \t\n]+$/.test(t)) return void frag.append(' ');
+          const w = document.createElement('span');
+          w.className = 'w';
+          const inner = document.createElement('span');
+          inner.style.setProperty('--wi', String(i++));
+          inner.textContent = t;
+          w.append(inner);
+          frag.append(w);
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1) walk(n);
+    });
+  };
+  walk(root);
+};
+if (!reduce) $$('h2[data-reveal]').forEach((h) => { h.setAttribute('data-split', ''); splitWords(h); });
+
+$$('[data-reveal], .img-reveal, [data-bars], .block').forEach((el) => (reduce ? el.classList.add('is-in') : io.observe(el)));
 
 /* ---------- Compteur ---------- */
 const fmt = new Intl.NumberFormat('fr-FR');
@@ -21,15 +47,15 @@ $$('[data-count]').forEach((el) => {
   if (reduce || !target) return;
   const run = () => {
     const t0 = performance.now();
-    const dur = 1800;
+    const dur = 2800;
     const tick = (t: number) => {
-      const p = Math.min((t - t0) / dur, 1);
+      const p = Math.min(Math.max((t - t0) / dur, 0), 1);
       el.textContent = fmt.format(Math.round(target * (1 - Math.pow(1 - p, 3)))).replace(/\s/g, ' ');
       if (p < 1) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
   };
-  setTimeout(run, 900);
+  setTimeout(run, 1600);
 });
 
 /* ---------- En-tête ---------- */
@@ -166,4 +192,43 @@ if (!reduce && !CSS.supports('animation-timeline: view()')) {
   };
   addEventListener('scroll', upd, { passive: true });
   upd();
+}
+
+
+/* ---------- Barres du footer : respiration + réaction au curseur ---------- */
+const barsEl = document.querySelector<HTMLElement>('[data-bars]');
+if (barsEl && !reduce) {
+  const bars = $$<HTMLElement>('i', barsEl);
+  let visible = false;
+  let started = false;
+  let mouseX = -1;
+  let influence = 0;
+  new IntersectionObserver(([e]) => (visible = e.isIntersecting), { threshold: 0 }).observe(barsEl);
+  const zone = barsEl.closest<HTMLElement>('[data-footer]') ?? barsEl;
+  zone.addEventListener('pointermove', (e) => {
+    const r = barsEl.getBoundingClientRect();
+    mouseX = (e as PointerEvent).clientX - r.left;
+    influence = 1;
+  });
+  zone.addEventListener('pointerleave', () => (influence = 0));
+  let smooth = 0;
+  const loop = (t: number) => {
+    requestAnimationFrame(loop);
+    if (!visible || !started) return;
+    smooth += (influence - smooth) * 0.05;
+    bars.forEach((b, i) => {
+      if (getComputedStyle(b).display === 'none') return;
+      const wave = Math.sin(t * 0.0009 + i * 0.6) * 0.5 + Math.sin(t * 0.0005 + i * 1.3) * 0.5;
+      const cx = b.offsetLeft + b.offsetWidth / 2;
+      const d = Math.abs(cx - mouseX) / 180;
+      const near = Math.exp(-d * d) * smooth;
+      b.style.setProperty('--s', (1 + wave * 0.06 + near * 0.26).toFixed(4));
+      b.style.setProperty('--a', (near).toFixed(3));
+    });
+  };
+  requestAnimationFrame(loop);
+  // démarre la respiration une fois l'entrée terminée
+  new MutationObserver(() => {
+    if (barsEl.classList.contains('is-in')) setTimeout(() => (started = true), 3200);
+  }).observe(barsEl, { attributes: true, attributeFilter: ['class'] });
 }

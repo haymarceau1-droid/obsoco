@@ -22,7 +22,7 @@ const loop = [...clients, ...clients];
     display: flex; flex: 1; min-width: 0; overflow: hidden;
     mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
   }
-  .clients__list { display: flex; flex: none; gap: 3.5rem; margin: 0; padding: 0 3.5rem 0 0; list-style: none; animation: marquee 40s linear infinite; }
+  .clients__list { display: flex; flex: none; gap: 3.5rem; margin: 0; padding: 0 3.5rem 0 0; list-style: none; animation: marquee 75s linear infinite; }
   .clients__track:hover .clients__list { animation-play-state: paused; }
   li { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.1rem, 0.9rem + 0.8vw, 1.5rem); color: var(--c-navy); white-space: nowrap; opacity: 0.8; display: flex; align-items: center; gap: 3.5rem; }
   li::after { content: ''; width: 8px; height: 8px; border-radius: 2px; background: var(--c-pink); }
