@@ -1,16 +1,31 @@
 ---
-const clients = ['ADEME', 'CITEO', 'Huttopia', 'Syndicat de la Librairie Française', 'IDHEAL'];
-const loop = [...clients, ...clients];
+// Logos : déposer le fichier dans src/assets/logos/ avec le nom ci-dessous (svg, png ou webp).
+const clients = [
+  { name: 'ADEME', slug: 'ademe' },
+  { name: 'CITEO', slug: 'citeo' },
+  { name: 'Huttopia', slug: 'huttopia' },
+  { name: 'Syndicat de la Librairie Française', slug: 'syndicat-librairie-francaise' },
+  { name: 'IDHEAL', slug: 'idheal' },
+];
+const files = import.meta.glob<{ src: string }>('../assets/logos/*.{svg,png,webp}', { eager: true, import: 'default' });
+const logoFor = (slug: string) => Object.entries(files).find(([k]) => k.split('/').pop()!.replace(/\.\w+$/, '') === slug)?.[1]?.src;
+const items = clients.map((c) => ({ ...c, logo: logoFor(c.slug) }));
+const loop = [...items, ...items];
 ---
+
 
 <section class="clients" aria-label="Ils travaillent avec nous">
   <p class="clients__label t-small">Ils travaillent avec nous</p>
   <div class="clients__track">
     <ul class="clients__list">
-      {loop.map((c, i) => <li aria-hidden={i >= clients.length ? 'true' : undefined}>{c}</li>)}
+      {loop.map((c, i) => (
+        <li aria-hidden={i >= items.length ? 'true' : undefined}>
+          {c.logo ? <img src={c.logo} alt={i < items.length ? c.name : ''} height="36" loading="lazy" /> : c.name}
+        </li>
+      ))}
     </ul>
     <ul class="clients__list" aria-hidden="true">
-      {loop.map((c) => <li>{c}</li>)}
+      {loop.map((c) => <li>{c.logo ? <img src={c.logo} alt="" height="36" loading="lazy" /> : c.name}</li>)}
     </ul>
   </div>
 </section>
@@ -26,6 +41,8 @@ const loop = [...clients, ...clients];
   .clients__track:hover .clients__list { animation-play-state: paused; }
   li { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.1rem, 0.9rem + 0.8vw, 1.5rem); color: var(--c-navy); white-space: nowrap; opacity: 0.8; display: flex; align-items: center; gap: 3.5rem; }
   li::after { content: ''; width: 8px; height: 8px; border-radius: 2px; background: var(--c-pink); }
+  li img { display: block; height: 2.25rem; width: auto; max-width: 9rem; object-fit: contain; filter: grayscale(1); opacity: 0.7; transition: filter 0.4s, opacity 0.4s; }
+  li:hover img { filter: none; opacity: 1; }
   @keyframes marquee { to { transform: translateX(-100%); } }
   @media (max-width: 640px) { .clients { flex-direction: column; align-items: flex-start; gap: 1rem; } .clients__label { max-width: none; } }
   @media (prefers-reduced-motion: reduce) { .clients__list { animation: none; } .clients__track { overflow-x: auto; } }

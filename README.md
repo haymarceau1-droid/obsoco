@@ -37,3 +37,7 @@ Textes et listes : `src/data/content.ts`. Gabarits : `src/layouts/Page.astro`, `
 - Contenus et liens : `src/data/site.ts`.
 - La newsletter n'envoie rien (démo) : brancher votre service dans `src/scripts/main.ts`.
 - Animations désactivées avec `prefers-reduced-motion`.
+
+## Logos partenaires (bandeau sous le hero)
+
+Déposer les fichiers dans `src/assets/logos/` (svg de préférence, sinon png/webp) avec ces noms : `ademe`, `citeo`, `huttopia`, `syndicat-librairie-francaise`, `idheal`. Sans fichier, le nom du partenaire s'affiche en texte. Pour ajouter un partenaire : l'ajouter dans `src/components/Clients.astro`.
