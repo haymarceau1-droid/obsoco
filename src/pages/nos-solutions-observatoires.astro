@@ -1,0 +1,20 @@
+---
+import Page from '../layouts/Page.astro';
+import PageHero from '../components/PageHero.astro';
+import Split from '../components/Split.astro';
+import Cards from '../components/Cards.astro';
+import RowList from '../components/RowList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { img } from '../data/site';
+import { observatoires } from '../data/content';
+---
+
+<Page title="Observatoires" description="Les Observatoires de L'ObSoCo : des baromètres récurrents sur les modes de vie, l'alimentation, les vacances, la consommation responsable.">
+  <PageHero title="Observatoires" lead="Des travaux initiés par L'ObSoCo et le Cercle, pour explorer des sujets peu étudiés et suivre les tendances dans la durée." crumbs={[['Nos solutions', '/nos-solutions-observatoires/'], ['Observatoires', '/nos-solutions-observatoires/']]} image={img.village} alt="Terrasse de café sur une place de village" />
+  <Split title="Pourquoi un observatoire" id="why">
+    <p>Les Observatoires permettent d'aborder des sujets peu explorés, d'anticiper les besoins des clients et de proposer de nouvelles grilles de lecture.</p>
+    <p>Les partenaires peuvent participer à la réflexion et au questionnaire. Les clients accèdent à des mesures fiables des tendances émergentes, et à des applications opérationnelles sur mesure.</p>
+  </Split>
+  <Split title="Nos observatoires" id="list"><RowList items={observatoires} /></Split>
+  <CtaBand />
+</Page>

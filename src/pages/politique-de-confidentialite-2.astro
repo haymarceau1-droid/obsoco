@@ -1,0 +1,17 @@
+---
+import Page from '../layouts/Page.astro';
+import PageHero from '../components/PageHero.astro';
+import Split from '../components/Split.astro';
+import Button from '../components/Button.astro';
+---
+
+<Page title="Politique de confidentialité" description="Politique de confidentialité du site de L'ObSoCo et exercice de vos droits.">
+  <PageHero title="Politique de confidentialité" crumbs={[['Politique de confidentialité', '/politique-de-confidentialite-2/']]} />
+  <Split title="Texte en vigueur" id="privacy">
+    <p>Le texte contractuel de la politique de confidentialité de L'ObSoCo est celui publié sur lobsoco.com.</p>
+    <Button href="https://lobsoco.com/politique-de-confidentialite-2/" variant="primary" target="_blank" rel="noopener">Lire la politique sur lobsoco.com</Button>
+  </Split>
+  <Split title="Exercer vos droits" id="rights">
+    <p>Pour toute question relative à vos données personnelles ou pour exercer vos droits, écrivez à <a href="mailto:contact@lobsoco.com">contact@lobsoco.com</a>.</p>
+  </Split>
+</Page>

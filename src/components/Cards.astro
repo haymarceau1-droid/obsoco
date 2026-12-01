@@ -1,0 +1,28 @@
+---
+import Icon from './Icon.astro';
+interface Props { items: { icon?: string; title: string; text: string }[]; cols?: 2 | 3 }
+const { items, cols = 3 } = Astro.props;
+---
+
+<ul class={`cards cols-${cols}`}>
+  {
+    items.map((it, i) => (
+      <li class="card" data-reveal style={`--d:${i % 3}`}>
+        {it.icon && <span class="card__ic"><Icon name={it.icon} size={22} /></span>}
+        <h3 class="t-h4">{it.title}</h3>
+        <p>{it.text}</p>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+  .card { display: flex; flex-direction: column; gap: 0.75rem; padding: 1.5rem; border-radius: var(--r-m); background: var(--c-cream); transition: transform 0.8s var(--ease-lux), box-shadow 0.8s var(--ease-lux); }
+  .card:hover { transform: translateY(-6px); box-shadow: 0 24px 50px -28px rgb(4 0 122 / 0.45); }
+  .card__ic { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 12px; background: var(--c-white); color: var(--c-navy); }
+  .card h3 { color: var(--c-navy); }
+  .card p { margin: 0; opacity: 0.75; }
+  @media (min-width: 700px) { .cols-2 { grid-template-columns: repeat(2, 1fr); } .cols-3 { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1050px) { .cols-3 { grid-template-columns: repeat(3, 1fr); } }
+</style>

@@ -1,0 +1,20 @@
+---
+import Page from '../layouts/Page.astro';
+import PageHero from '../components/PageHero.astro';
+import Split from '../components/Split.astro';
+import Cards from '../components/Cards.astro';
+import RowList from '../components/RowList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { img } from '../data/site';
+import { interventions, interventionThemes } from '../data/content';
+---
+
+<Page title="Conférences & interventions" description="Conférences, workshops, formations, séminaires stratégiques et coaching de dirigeants par L'ObSoCo.">
+  <PageHero title="Conférences & interventions" lead="Partager nos analyses avec vos équipes, sous le format qui vous convient." crumbs={[['Nos solutions', '/nos-solutions-observatoires/'], ['Conférences & interventions', '/nos-solutions-interventions/']]} image={img.conf} alt="Intervention devant un auditoire" />
+  <Split title="Nos formats" id="formats"><Cards items={interventions} /></Split>
+  <Split title="Thèmes proposés" id="themes">
+    <RowList items={interventionThemes.map((t) => ({ meta: "Thème", title: t, href: "/contacts-nous-contacter/" }))} />
+    <p style="margin-top:1.5rem">Les contenus sont personnalisables et s'appuient sur les enquêtes et la veille de L'ObSoCo.</p>
+  </Split>
+  <CtaBand />
+</Page>

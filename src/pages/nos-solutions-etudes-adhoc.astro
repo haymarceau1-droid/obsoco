@@ -1,0 +1,20 @@
+---
+import Page from '../layouts/Page.astro';
+import PageHero from '../components/PageHero.astro';
+import Split from '../components/Split.astro';
+import Cards from '../components/Cards.astro';
+import RowList from '../components/RowList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { img } from '../data/site';
+import { adhoc } from '../data/content';
+---
+
+<Page title="Études & dispositifs ad hoc" description="Études et dispositifs sur mesure de L'ObSoCo : baromètre du pouvoir d'achat, analyses comportementales, Boussole de la Proximité, Trust Pack, veille stratégique.">
+  <PageHero title="Études & dispositifs ad hoc" lead="Des méthodes quantitatives et qualitatives, combinées à des données statistiques et digitales, pour des recommandations claires." crumbs={[['Nos solutions', '/nos-solutions-observatoires/'], ['Études & dispositifs ad hoc', '/nos-solutions-etudes-adhoc/']]} image={img.interview} alt="Un entretien qualitatif" />
+  <Split title="Notre approche" id="approach">
+    <p>L'ObSoCo mobilise les méthodes d'études quantitatives et qualitatives classiques, en France comme à l'international, et les combine avec des données statistiques et digitales, une veille stratégique, et des outils plus récents : modélisations, simulations et analyses sémantiques.</p>
+    <p>L'objectif : mesurer et objectiver, puis formuler des recommandations et accompagner leur mise en pratique.</p>
+  </Split>
+  <Split title="Nos dispositifs" id="devices"><Cards items={adhoc} /></Split>
+  <CtaBand />
+</Page>

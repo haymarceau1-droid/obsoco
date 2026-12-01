@@ -1,0 +1,37 @@
+---
+import Page from '../layouts/Page.astro';
+import PageHero from '../components/PageHero.astro';
+import RowList from '../components/RowList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { img, themes } from '../data/site';
+import { publications, publicationTypes } from '../data/content';
+---
+
+<Page title="Nos publications" description="Études, observatoires, dispositifs et communiqués de presse de L'ObSoCo." newsletter>
+  <PageHero title="Nos publications" lead="Études, observatoires et communiqués : ce que nous observons de la société et de la consommation." crumbs={[['Nos publications', '/nos-publications/']]} image={img.heat} alt="Des habitants se rafraîchissent autour d'une fontaine" />
+  <section class="section" style="max-width:1800px;margin-inline:auto" data-filterable>
+    <div class="filters" role="group" aria-label="Filtrer par type">
+      {publicationTypes.map((t, i) => <button type="button" class="pill" aria-pressed={i === 0 ? 'true' : 'false'} data-filter={t}>{t}</button>)}
+    </div>
+    <RowList items={publications} />
+    <p class="empty t-small" data-empty hidden>Aucune publication pour ce filtre.</p>
+    <div class="themes" data-reveal>
+      <h2 class="t-h4">Publications par thématique</h2>
+      <ul>{themes.map((t) => <li><a href="/nos-publications/">{t}</a></li>)}</ul>
+    </div>
+  </section>
+  <CtaBand />
+</Page>
+
+<style>
+  .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; }
+  .pill { font: inherit; font-family: var(--font-display); font-weight: 500; padding: 0.55rem 1.1rem; border: 1.5px solid rgb(4 0 122 / 0.25); border-radius: var(--r-s); background: transparent; color: var(--c-navy); cursor: pointer; transition: background 0.4s var(--ease-lux), color 0.4s, border-color 0.4s; }
+  .pill:hover { border-color: var(--c-navy); }
+  .pill[aria-pressed='true'] { background: var(--c-navy); color: var(--c-white); border-color: var(--c-navy); }
+  .empty { padding: 2rem 0; opacity: 0.6; }
+  .themes { margin-top: 4rem; display: grid; gap: 1rem; }
+  .themes h2 { color: var(--c-navy); }
+  .themes ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .themes a { display: inline-block; padding: 0.5rem 1rem; border-radius: var(--r-s); background: var(--c-cream); color: var(--c-navy); text-decoration: none; font-family: var(--font-display); font-weight: 500; transition: background 0.4s, color 0.4s; }
+  .themes a:hover { background: var(--c-navy); color: var(--c-white); }
+</style>

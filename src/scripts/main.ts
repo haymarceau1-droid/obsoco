@@ -232,3 +232,32 @@ if (barsEl && !reduce) {
     if (barsEl.classList.contains('is-in')) setTimeout(() => (started = true), 3200);
   }).observe(barsEl, { attributes: true, attributeFilter: ['class'] });
 }
+
+/* ---------- Publications : filtre par type ---------- */
+document.querySelectorAll<HTMLElement>('[data-filterable]').forEach((root) => {
+  const pills = $$<HTMLButtonElement>('[data-filter]', root);
+  const items = $$<HTMLElement>('[data-rowlist] > li', root);
+  const empty = root.querySelector<HTMLElement>('[data-empty]');
+  pills.forEach((p) =>
+    p.addEventListener('click', () => {
+      const f = p.dataset.filter ?? 'Tout';
+      pills.forEach((x) => x.setAttribute('aria-pressed', String(x === p)));
+      let n = 0;
+      items.forEach((li) => {
+        const show = f === 'Tout' || li.dataset.type === f;
+        li.hidden = !show;
+        if (show) n++;
+      });
+      if (empty) empty.hidden = n > 0;
+    }),
+  );
+});
+
+/* ---------- Formulaire de contact (aucun envoi : à brancher) ---------- */
+document.querySelector<HTMLFormElement>('[data-contact]')?.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const f = e.currentTarget as HTMLFormElement;
+  if (!f.checkValidity()) return void f.reportValidity();
+  f.querySelector<HTMLElement>('[data-msg]')!.textContent = 'Merci ! Votre message a bien été pris en compte.';
+  f.reset();
+});

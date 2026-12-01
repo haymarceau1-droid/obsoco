@@ -1,0 +1,22 @@
+---
+import Page from '../layouts/Page.astro';
+import PageHero from '../components/PageHero.astro';
+import RowList from '../components/RowList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { img } from '../data/site';
+import { podcasts, platforms } from '../data/content';
+---
+
+<Page title="Les Podcasts de L'ObSoCo" description="Podcasts « Société et consommation » : comprendre la consommation et le commerce de demain avec des acteurs de la distribution, de l'industrie, de la banque, des chercheurs.">
+  <PageHero title="Les Podcasts de L'ObSoCo" lead="Comprendre la consommation et le commerce de demain. Un épisode par mois, le plus souvent animé par Philippe Moati." crumbs={[['Nos publications', '/nos-publications/'], ["Les Podcasts de L'ObSoCo", '/nos-publications-podcasts/']]} image={img.podcast} alt="Micro de podcast dans un studio" />
+  <section class="section" style="max-width:1800px;margin-inline:auto">
+nos-publications-podcasts0
+    <RowList items={podcasts} />
+  </section>
+  <CtaBand />
+</Page>
+
+<style>
+  .plat { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin: 0 0 2.5rem; }
+  .chip { padding: 0.45rem 0.9rem; border-radius: var(--r-s); background: var(--c-cream); font-family: var(--font-display); font-weight: 500; color: var(--c-navy); }
+</style>

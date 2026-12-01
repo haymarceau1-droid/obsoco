@@ -124,7 +124,7 @@ export const sideStudies = [
 ];
 
 export const moreStudies = [
-  { meta: 'Étude · 13/11/2026', title: `Quelle place pour le made in France${NB}?`, href: '/consommer-sous-contrainte-quelle-place-pour-le-made-in-france/' },
+  { meta: 'Étude · 13/11/2026', title: `Quelle place pour le made in France${NB}?`, href: 'https://lobsoco.com/consommer-sous-contrainte-quelle-place-pour-le-made-in-france/' },
   { meta: 'Observatoire · avec CITEO', title: 'La Consommation responsable, vague 3', href: '/nos-publications/' },
   { meta: 'Observatoire · Vague 4', title: `À quelle société aspirent les Français${NB}?`, href: '/nos-publications/' },
 ];

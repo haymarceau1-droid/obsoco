@@ -1,0 +1,13 @@
+---
+import Page from '../layouts/Page.astro';
+import PageHero from '../components/PageHero.astro';
+import Button from '../components/Button.astro';
+---
+
+<Page title="Page introuvable" description="Cette page n'existe pas.">
+  <PageHero title="Cette page n'existe pas." lead="Elle a peut-être été déplacée. Retournez à l'accueil ou parcourez nos publications." />
+  <section class="section" style="display:flex;gap:.75rem;flex-wrap:wrap">
+    <Button href="/" variant="primary">Retour à l'accueil</Button>
+    <Button href="/nos-publications/" variant="secondary">Nos publications</Button>
+  </section>
+</Page>

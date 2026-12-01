@@ -1,0 +1,17 @@
+---
+import Page from '../layouts/Page.astro';
+import PageHero from '../components/PageHero.astro';
+import RowList from '../components/RowList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { img } from '../data/site';
+import { coupDoeil } from '../data/content';
+---
+
+<Page title="Le Coup d'œil hebdo" description="Chaque semaine, un constat tiré des travaux de L'ObSoCo ou d'autres études sur la société française.">
+  <PageHero title="Le Coup d'œil hebdo" lead="Chaque semaine, en quelques paragraphes, un constat tiré de nos travaux ou d'autres études." crumbs={[['Nos publications', '/nos-publications/'], ["Le Coup d'œil hebdo", '/le-coup-d-oeil-hebdo-de-l-obsoco/']]} image={img.books} alt="Une cliente feuillette un livre" />
+  <section class="section" style="max-width:1800px;margin-inline:auto">
+le-coup-d-oeil-hebdo-de-l-obsoco0
+    <RowList items={coupDoeil} />
+  </section>
+  <CtaBand />
+</Page>

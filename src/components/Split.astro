@@ -1,0 +1,17 @@
+---
+interface Props { title: string; id?: string; tone?: 'default' | 'cream' }
+const { title, id, tone = 'default' } = Astro.props;
+---
+
+<section class:list={['split section', { 'is-tinted': tone === 'cream' }]} aria-labelledby={id}>
+  <h2 id={id} class="t-h2 split__title" data-reveal>{title}</h2>
+  <div class="split__body"><slot /></div>
+</section>
+
+<style>
+  .split { display: grid; gap: 2rem; max-width: 1800px; margin-inline: auto; }
+  .split__title { color: var(--c-navy); }
+  .split__body { min-width: 0; }
+  .split__body :global(p) { max-width: 44rem; opacity: 0.8; margin: 0 0 1.25rem; }
+  @media (min-width: 1000px) { .split { grid-template-columns: 0.8fr 1.6fr; gap: 4rem; } .split__title { position: sticky; top: 7rem; align-self: start; } }
+</style>

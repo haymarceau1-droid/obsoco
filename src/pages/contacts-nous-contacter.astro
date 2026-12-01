@@ -1,0 +1,48 @@
+---
+import Page from '../layouts/Page.astro';
+import PageHero from '../components/PageHero.astro';
+import { site, img } from '../data/site';
+---
+
+<Page title="Nous contacter" description="Contactez L'ObSoCo : 29 avenue Philippe Auguste, 75011 Paris, 09 81 04 57 85.">
+  <PageHero title="Nous contacter" lead="Complétez le formulaire : nous vous contacterons dans les plus brefs délais." crumbs={[['Contacts', '/contacts-nous-contacter/']]} />
+  <section class="section contact">
+    <form class="form" data-contact novalidate data-reveal>
+      <label><span>Nom</span><input name="nom" autocomplete="family-name" required /></label>
+      <label><span>Prénom</span><input name="prenom" autocomplete="given-name" required /></label>
+      <label><span>Société</span><input name="societe" autocomplete="organization" /></label>
+      <label><span>Fonction</span><input name="fonction" autocomplete="organization-title" /></label>
+      <label class="wide"><span>E-mail</span><input type="email" name="email" autocomplete="email" required /></label>
+      <label class="wide"><span>Message</span><textarea name="message" rows="6" required></textarea></label>
+      <div class="wide"><button class="send" type="submit">Envoyer</button></div>
+      <p class="wide msg t-small" role="status" aria-live="polite" data-msg></p>
+    </form>
+    <aside class="info" data-reveal style="--d:1">
+      <h2 class="t-h4">Nous trouver</h2>
+      <address>
+        <p>{site.address[0]}<br />{site.address[1]}</p>
+        <p><a href={site.phoneHref}>{site.phone}</a></p>
+        <p class="soc">{site.social.map((s) => <a href={s.href} target="_blank" rel="noopener">{s.label}</a>)}</p>
+      </address>
+    </aside>
+  </section>
+</Page>
+
+<style>
+  .contact { display: grid; gap: 3rem; max-width: 1800px; margin-inline: auto; }
+  .form { display: grid; gap: 1rem; grid-template-columns: 1fr 1fr; }
+  .wide { grid-column: 1 / -1; }
+  label { display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.875rem; }
+  label span { font-family: var(--font-display); font-weight: 600; color: var(--c-navy); }
+  input, textarea { font: inherit; padding: 0.85rem 1rem; border: 1.5px solid rgb(4 0 122 / 0.2); border-radius: var(--r-s); background: var(--c-white); transition: border-color 0.3s, box-shadow 0.3s; resize: vertical; }
+  input:focus-visible, textarea:focus-visible { outline: none; border-color: var(--c-navy); box-shadow: 0 0 0 4px rgb(4 0 122 / 0.12); }
+  input:user-invalid, textarea:user-invalid { border-color: var(--c-red); }
+  .send { font: inherit; font-family: var(--font-display); font-weight: 600; border: 0; border-radius: 14px; padding: 0.9rem 1.75rem; background: var(--c-navy); color: var(--c-white); cursor: pointer; transition: transform 0.6s var(--ease-lux), background 0.3s; }
+  .send:hover { background: var(--c-red); transform: translateY(-2px); }
+  .msg { color: var(--c-navy); min-height: 1.5em; }
+  .info { padding: 1.75rem; border-radius: var(--r-m); background: var(--c-cream); align-self: start; display: grid; gap: 1rem; }
+  .info h2 { color: var(--c-navy); } address { font-style: normal; display: grid; gap: 0.75rem; } address p { margin: 0; }
+  .info a { color: var(--c-navy); } .soc { display: flex; gap: 1.25rem; }
+  @media (max-width: 560px) { .form { grid-template-columns: 1fr; } }
+  @media (min-width: 1000px) { .contact { grid-template-columns: 1.6fr 0.8fr; gap: 5rem; } }
+</style>

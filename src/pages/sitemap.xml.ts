@@ -1,0 +1,11 @@
+import type { APIRoute } from 'astro';
+
+export const GET: APIRoute = ({ site }) => {
+  const pages = Object.keys(import.meta.glob('./**/*.astro'))
+    .map((p) => p.replace('./', '').replace('.astro', ''))
+    .filter((p) => p !== '404')
+    .map((p) => (p === 'index' ? '/' : `/${p}/`))
+    .sort();
+  const body = pages.map((p) => `<url><loc>${new URL(p, site).href}</loc></url>`).join('');
+  return new Response(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${body}</urlset>`, { headers: { 'Content-Type': 'application/xml' } });
+};

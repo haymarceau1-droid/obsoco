@@ -1,0 +1,17 @@
+---
+import Page from '../layouts/Page.astro';
+import PageHero from '../components/PageHero.astro';
+import RowList from '../components/RowList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { img } from '../data/site';
+import { blog } from '../data/content';
+---
+
+<Page title="Le blog du Cercle" description="Les contributions et analyses des chercheurs du Cercle de L'ObSoCo.">
+  <PageHero title="Le blog du Cercle" lead="Les contributions et analyses des chercheurs du Cercle." crumbs={[['Le Cercle', '/le-cercle-de-lobsoco/'], ['Le blog du Cercle', '/le-blog-du-cercle-de-lobsoco/']]} image={img.interview} alt="Une chercheuse recueille un témoignage" />
+  <section class="section" style="max-width:1800px;margin-inline:auto">
+le-blog-du-cercle-de-lobsoco0
+    <RowList items={blog} />
+  </section>
+  <CtaBand />
+</Page>

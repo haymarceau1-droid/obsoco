@@ -1,0 +1,26 @@
+---
+import Page from '../layouts/Page.astro';
+import PageHero from '../components/PageHero.astro';
+import Split from '../components/Split.astro';
+import Cards from '../components/Cards.astro';
+import Expertise from '../components/Expertise.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { img } from '../data/site';
+import { vocation } from '../data/content';
+---
+
+<Page title="À propos" description="L'ObSoCo est une société d'études et de conseil en stratégie qui accompagne les acteurs économiques et institutionnels face aux mutations de la société et de la consommation." newsletter>
+  <PageHero title="Une société d'études et de conseil en stratégie" lead="Être le partenaire de vos réflexions stratégiques." crumbs={[['À propos', '/a-propos/']]} image={img.village} alt="Terrasse de café sur la place d'une petite ville" />
+
+  <Split title="Notre vision" id="vision">
+    <p>La société, l'économie et le commerce traversent une transformation profonde. Les aspirations à consommer autrement, la fragmentation de l'espace public et des marchés, la défiance envers les entreprises et les institutions, les contraintes écologiques, les ruptures technologiques et les tensions sur le pouvoir d'achat redéfinissent le modèle de développement.</p>
+    <p>Les acteurs doivent se doter de nouvelles grilles de lecture pour comprendre ces évolutions et s'y adapter. C'est le rôle de L'ObSoCo.</p>
+  </Split>
+
+  <Split title="Notre vocation" id="vocation">
+    <Cards items={vocation} />
+  </Split>
+
+  <Expertise />
+  <CtaBand />
+</Page>

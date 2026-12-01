@@ -1,0 +1,25 @@
+---
+import Page from '../layouts/Page.astro';
+import PageHero from '../components/PageHero.astro';
+import Split from '../components/Split.astro';
+import Cards from '../components/Cards.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { img } from '../data/site';
+
+const activities = [
+  { icon: 'users', title: 'Colloques', text: 'Des rencontres pour confronter les regards des disciplines.' },
+  { icon: 'doc', title: 'Ouvrages collectifs', text: 'Par exemple « La consommation sous contrainte », récompensé en 2023.' },
+  { icon: 'news', title: 'Blog', text: 'Les analyses des chercheurs du Cercle.' },
+  { icon: 'mic', title: 'Podcasts de colloques', text: 'Les échanges des colloques à écouter.' },
+];
+---
+
+<Page title="Le Cercle de L'ObSoCo" description="Association loi 1901 réunissant des chercheurs en économie, anthropologie, géographie et marketing autour de la société, de la consommation et du commerce.">
+  <PageHero title="Le Cercle de L'ObSoCo" lead="Réfléchir collectivement à l'évolution du modèle de consommation et aux moyens de consommer autrement." crumbs={[['Le Cercle', '/le-cercle-de-lobsoco/']]} image={img.interview} alt="Une chercheuse recueille le témoignage d'une habitante" />
+  <Split title="Qui sommes-nous" id="who">
+    <p>Le Cercle est une association loi 1901 qui réunit des chercheurs de disciplines variées (économie, anthropologie, géographie, marketing) étudiant la société, la consommation et le commerce.</p>
+    <p>Il croise les disciplines et les approches, qualitatives, quantitatives et socio-anthropologiques, pour dépasser les cloisonnements académiques, et repère les signaux faibles et les tendances, chez les consommateurs comme chez les acteurs de l'offre.</p>
+  </Split>
+  <Split title="Nos activités" id="activities"><Cards items={activities} cols={2} /></Split>
+  <CtaBand title="Rejoindre le Cercle ?" />
+</Page>

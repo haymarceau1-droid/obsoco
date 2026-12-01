@@ -1,0 +1,16 @@
+---
+import Page from '../layouts/Page.astro';
+import PageHero from '../components/PageHero.astro';
+import Split from '../components/Split.astro';
+import Button from '../components/Button.astro';
+import { img } from '../data/site';
+---
+
+<Page title="Nous rejoindre" description="Rejoindre L'ObSoCo : société d'études et de conseil, à la croisée du monde universitaire et du conseil en stratégie." newsletter>
+  <PageHero title="Nous rejoindre" lead="À la croisée du monde universitaire et du conseil en stratégie." crumbs={[['Contacts', '/contacts-nous-contacter/'], ['Nous rejoindre', '/contacts-nous-rejoindre/']]} image={img.workshop} alt="Une équipe analyse des résultats affichés au mur" />
+  <Split title="Travailler à L'ObSoCo" id="join">
+    <p>L'ObSoCo est une société d'études et de conseil. Elle analyse les évolutions de la société et de la consommation pour aider ses clients à adapter leurs stratégies.</p>
+    <p>Pour candidater, écrivez-nous.</p>
+    <Button href="mailto:recrutement@lobsoco.com" variant="primary">recrutement@lobsoco.com</Button>
+  </Split>
+</Page>

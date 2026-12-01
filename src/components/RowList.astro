@@ -1,0 +1,34 @@
+---
+import Icon from './Icon.astro';
+interface Props { items: { meta: string; title: string; text?: string; href: string; external?: boolean; type?: string }[]; filter?: boolean }
+const { items, filter = false } = Astro.props;
+---
+
+<ul class="rowlist" data-rowlist>
+  {
+    items.map((it, i) => (
+      <li data-type={it.type} data-reveal style={`--d:${i % 3}`}>
+        <a href={it.href} {...(it.external ? { target: '_blank', rel: 'noopener' } : {})}>
+          <span class="rl__meta t-meta">{it.meta}</span>
+          <span class="rl__title t-h3">{it.title}</span>
+          {it.text && <span class="rl__text">{it.text}</span>}
+          <span class="rl__go" aria-hidden="true"><Icon name="arrow" size={18} /></span>
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .rowlist { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgb(4 0 122 / 0.15); }
+  .rowlist li { border-bottom: 1px solid rgb(4 0 122 / 0.15); }
+  .rowlist li[hidden] { display: none; }
+  a { position: relative; display: grid; gap: 0.5rem; padding: 1.75rem 3.5rem 1.75rem 0.5rem; color: inherit; text-decoration: none; transition: padding 0.8s var(--ease-lux), background 0.6s; }
+  a:hover { padding-left: 1.25rem; background: var(--c-cream); border-radius: var(--r-m); }
+  .rl__meta { color: var(--c-red); }
+  .rl__title { color: var(--c-navy); max-width: 46rem; }
+  .rl__text { max-width: 44rem; opacity: 0.7; }
+  .rl__go { position: absolute; right: 1rem; top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 12px; background: var(--c-navy); color: var(--c-white); transition: transform 0.7s var(--ease-lux), background 0.4s; }
+  a:hover .rl__go { transform: rotate(45deg); background: var(--c-red); }
+  @media (min-width: 900px) { a { grid-template-columns: 17rem 1fr; gap: 0.5rem 2.5rem; align-items: baseline; } .rl__meta { grid-row: 1 / span 2; } .rl__title, .rl__text { grid-column: 2; } }
+</style>

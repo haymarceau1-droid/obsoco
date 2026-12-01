@@ -1,0 +1,22 @@
+---
+import Button from './Button.astro';
+interface Props { title?: string }
+const { title = 'Un projet d’étude ? Parlons-en.' } = Astro.props;
+---
+
+<div class="block-wrap">
+  <section class="block is-navy cta" aria-label="Nous contacter">
+    <h2 class="t-h2" data-reveal>{title}</h2>
+    <div class="cta__btns" data-reveal style="--d:1">
+      <Button href="/contacts-nous-contacter/" variant="rose">Nous contacter</Button>
+      <Button href="/contacts-nous-rejoindre/" variant="ghost">Nous rejoindre</Button>
+    </div>
+  </section>
+</div>
+
+<style>
+  .cta { display: flex; flex-direction: column; align-items: flex-start; gap: 1.75rem; }
+  .cta h2 { max-width: 32rem; }
+  .cta__btns { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  @media (min-width: 900px) { .cta { flex-direction: row; align-items: center; justify-content: space-between; } }
+</style>

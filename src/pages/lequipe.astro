@@ -1,0 +1,38 @@
+---
+import Page from '../layouts/Page.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { team } from '../data/content';
+import { img } from '../data/site';
+
+const initials = (n: string) => n.split(' ').map((p) => p[0]).slice(0, 2).join('');
+const tones = ['navy', 'pink', 'cream', 'sky'];
+---
+
+<Page title="L'équipe" description="Les chercheurs, consultants et statisticiens de L'ObSoCo.">
+  <PageHero title="L'équipe" lead="Des experts de l'étude, de la recherche, du conseil et de l'analyse de données." crumbs={[['À propos', '/a-propos/'], ["L'équipe", '/lequipe/']]} image={img.workshop} alt="Une équipe analyse des résultats affichés au mur" />
+  <section class="section team" aria-label="Membres de l'équipe">
+    <ul>
+      {
+        team.map((m, i) => (
+          <li data-reveal style={`--d:${i % 4}`}>
+            <span class={`av av--${tones[i % tones.length]}`} aria-hidden="true">{initials(m.name)}</span>
+            <h2 class="t-h4">{m.name}</h2>
+            <p>{m.role}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+  <CtaBand title="Envie de travailler avec nous ?" />
+</Page>
+
+<style>
+  .team ul { list-style: none; margin: 0 auto; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); max-width: 1800px; }
+  li { display: flex; flex-direction: column; gap: 0.35rem; padding: 1.5rem; border-radius: var(--r-m); background: var(--c-cream); transition: transform 0.8s var(--ease-lux); }
+  li:hover { transform: translateY(-6px); }
+  .av { display: grid; place-items: center; width: 4.5rem; height: 4.5rem; margin-bottom: 1rem; border-radius: 18px; font-family: var(--font-display); font-weight: 600; font-size: 1.4rem; }
+  .av--navy { background: var(--c-navy); color: var(--c-white); } .av--pink { background: var(--c-pink); color: var(--c-navy); }
+  .av--cream { background: var(--c-white); color: var(--c-red); } .av--sky { background: var(--c-sky); color: var(--c-white); }
+  h2 { color: var(--c-navy); } p { margin: 0; opacity: 0.7; font-size: 0.95rem; }
+</style>

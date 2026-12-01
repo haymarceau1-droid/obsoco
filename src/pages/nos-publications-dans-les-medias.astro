@@ -1,0 +1,17 @@
+---
+import Page from '../layouts/Page.astro';
+import PageHero from '../components/PageHero.astro';
+import RowList from '../components/RowList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { img } from '../data/site';
+import { medias } from '../data/content';
+---
+
+<Page title="L'ObSoCo dans les médias" description="Interviews, tribunes et citations de L'ObSoCo dans la presse, à la radio et à la télévision.">
+  <PageHero title="L'ObSoCo dans les médias" lead="Interviews, tribunes et citations de nos études." crumbs={[['Nos publications', '/nos-publications/'], ["L'ObSoCo dans les médias", '/nos-publications-dans-les-medias/']]} image={img.podcast} alt="Micro de podcast" />
+  <section class="section" style="max-width:1800px;margin-inline:auto">
+nos-publications-dans-les-medias0
+    <RowList items={medias} />
+  </section>
+  <CtaBand />
+</Page>

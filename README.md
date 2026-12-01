@@ -23,7 +23,16 @@ Les images de `src/assets/images/` sont des **placeholders** : remplacez-les en 
 | `books.jpg`, `camp.jpg`, `thrift.jpg` | Études en vignette |
 | `podcast.jpg` | Bloc podcasts |
 
+## Pages
+
+Accueil, À propos, L'équipe, Nos clients, 4 pages Solutions, Publications (filtre par type), Podcasts, Coup d'œil hebdo, Médias, Le Cercle, Blog du Cercle, Contact, Nous rejoindre, « On a eu chaud ! », pages légales, 404, `/sitemap.xml`.
+Textes et listes : `src/data/content.ts`. Gabarits : `src/layouts/Page.astro`, `src/components/PageHero.astro`, `Split`, `Cards`, `RowList`, `CtaBand`.
+
 ## Notes
+
+- Contenu repris de lobsoco.com (équipe, clients, publications, podcasts, médias, blog). Les fiches détaillées d'études ne sont pas reproduites : les liens renvoient à la liste, sauf « On a eu chaud ! ».
+- Les pages légales renvoient vers le texte officiel sur lobsoco.com.
+- Le formulaire de contact n'envoie rien (démo) : à brancher dans `src/scripts/main.ts`.
 
 - Contenus et liens : `src/data/site.ts`.
 - La newsletter n'envoie rien (démo) : brancher votre service dans `src/scripts/main.ts`.

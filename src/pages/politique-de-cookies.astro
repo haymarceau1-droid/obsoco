@@ -1,0 +1,14 @@
+---
+import Page from '../layouts/Page.astro';
+import PageHero from '../components/PageHero.astro';
+import Split from '../components/Split.astro';
+import Button from '../components/Button.astro';
+---
+
+<Page title="Politique de cookies" description="Politique de cookies du site de L'ObSoCo.">
+  <PageHero title="Politique de cookies" crumbs={[['Politique de cookies', '/politique-de-cookies/']]} />
+  <Split title="Texte en vigueur" id="cookies">
+    <p>Le texte contractuel de la politique de cookies de L'ObSoCo est celui publié sur lobsoco.com.</p>
+    <Button href="https://lobsoco.com/politique-de-cookies/" variant="primary" target="_blank" rel="noopener">Lire la politique sur lobsoco.com</Button>
+  </Split>
+</Page>

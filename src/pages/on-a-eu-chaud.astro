@@ -1,0 +1,17 @@
+---
+import Page from '../layouts/Page.astro';
+import PageHero from '../components/PageHero.astro';
+import Split from '../components/Split.astro';
+import Button from '../components/Button.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { featuredStudy as f } from '../data/site';
+---
+
+<Page title="On a eu chaud !" description="Étude de L'ObSoCo avec IDHEAL : 2 000 habitants interrogés pendant la canicule de 2026 sur leur manière de vivre et de s'adapter aux fortes chaleurs.">
+  <PageHero title={f.title} lead={f.meta} crumbs={[['Nos publications', '/nos-publications/'], ['On a eu chaud', '/on-a-eu-chaud/']]} image={f.img} alt={f.alt} />
+  <Split title="L'étude" id="study">
+    <p>{f.text}</p>
+    <Button href="/nos-publications/" variant="primary">Toutes nos publications</Button>
+  </Split>
+  <CtaBand title="Une question sur l'étude ?" />
+</Page>

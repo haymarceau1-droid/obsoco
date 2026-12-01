@@ -1,0 +1,32 @@
+---
+import Page from '../layouts/Page.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { clientGroups } from '../data/content';
+import { img } from '../data/site';
+---
+
+<Page title="Nos clients" description="Quelques-uns des clients et sponsors de L'ObSoCo : distribution, banque et assurance, institutions publiques, immobilier, agroalimentaire, médias.">
+  <PageHero title="Nos clients" lead="Quelques-uns de nos clients et sponsors." crumbs={[['À propos', '/a-propos/'], ['Nos clients', '/nos-clients/']]} image={img.conf} alt="Une conférence devant un auditoire attentif" />
+  <section class="section clients" aria-label="Clients par secteur">
+    {
+      clientGroups.map((g, i) => (
+        <div class="grp" data-reveal style={`--d:${i % 2}`}>
+          <h2 class="t-h4">{g.title}</h2>
+          <ul>{g.names.map((n) => <li>{n}</li>)}</ul>
+        </div>
+      ))
+    }
+  </section>
+  <CtaBand />
+</Page>
+
+<style>
+  .clients { display: grid; gap: 2.5rem 3rem; max-width: 1800px; margin-inline: auto; }
+  .grp { padding-top: 1.25rem; border-top: 1px solid rgb(4 0 122 / 0.18); display: grid; gap: 1.25rem; }
+  h2 { color: var(--c-navy); }
+  ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  li { padding: 0.5rem 0.9rem; border-radius: var(--r-s); background: var(--c-cream); font-family: var(--font-display); font-weight: 500; color: var(--c-ink); transition: background 0.4s, color 0.4s; }
+  li:hover { background: var(--c-navy); color: var(--c-white); }
+  @media (min-width: 900px) { .grp { grid-template-columns: 18rem 1fr; gap: 2rem; } }
+</style>

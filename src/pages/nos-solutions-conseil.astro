@@ -1,0 +1,20 @@
+---
+import Page from '../layouts/Page.astro';
+import PageHero from '../components/PageHero.astro';
+import Split from '../components/Split.astro';
+import Cards from '../components/Cards.astro';
+import RowList from '../components/RowList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { img } from '../data/site';
+import { conseil } from '../data/content';
+---
+
+<Page title="Conseil en stratégie" description="Conseil et accompagnement stratégique de L'ObSoCo : modèles économiques, repositionnement, raison d'être, behavior change, innovation.">
+  <PageHero title="Conseil en stratégie" lead="Traduire nos analyses en recommandations directement actionnables." crumbs={[['Nos solutions', '/nos-solutions-observatoires/'], ['Conseil en stratégie', '/nos-solutions-conseil/']]} image={img.workshop} alt="Atelier de travail en équipe" />
+  <Split title="Notre approche" id="approach">
+    <p>L'ObSoCo aide les organisations à revoir leurs stratégies, leur positionnement, leur modèle économique et la répartition de leurs ressources, avec un effet tangible sur l'activité, l'institution, l'entreprise, la marque ou la filière.</p>
+    <p>Le cabinet traduit ses analyses en recommandations directement actionnables et accompagne la création de nouvelles formes de valeur.</p>
+  </Split>
+  <Split title="Nos prestations" id="services"><Cards items={conseil} /></Split>
+  <CtaBand />
+</Page>
